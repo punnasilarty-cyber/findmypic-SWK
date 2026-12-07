@@ -20,7 +20,7 @@
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="manifest" href="manifest.webmanifest">
   <script src="theme.js"></script>
-  <link rel="stylesheet" href="style.css?v=a26991e5">
+  <link rel="stylesheet" href="style.css?v=b000e39e">
 </head>
 <body>
   <div id="boot">
@@ -154,7 +154,7 @@
       <h2 class="big-title" id="how" data-reveal>ใช้งาน <em>3 ขั้นตอน</em></h2>
       <ol class="steps">
         <li data-reveal><b>เลือกรูปหน้าของคุณ</b><span>รูปที่เห็นหน้าชัด คนเดียว จากมือถือหรือคอมพิวเตอร์</span></li>
-        <li data-reveal><b>ระบบค้นให้เอง</b><span>ติ๊กยินยอมแล้วเลือกรูป ระบบค้นทันที</span></li>
+        <li data-reveal><b>กดค้นหารูป</b><span>ติ๊กยินยอม เลือกรูป แล้วกดปุ่ม</span></li>
         <li data-reveal><b>ดูรูปของคุณ</b><span>มีวงกลมบอกว่าคุณอยู่ตรงไหน กดรูปเพื่อเปิดดูต้นฉบับ</span></li>
       </ol>
       
@@ -222,14 +222,16 @@
             <span class="me-name"><b id="me-email"></b><small id="me-rank" hidden></small></span>
             <button type="button" class="button small" id="me-logout">ออกจากระบบ</button>
           </div>
+          <h2 class="step-head"><b>1</b>ยินยอมให้อ่านใบหน้า</h2>
           <label class="agree">
             <input type="checkbox" id="consent">
             <span>ยินยอมให้อ่านใบหน้าเพื่อค้นรูปของฉันเท่านั้น · อ่านในเครื่อง ไม่อัปโหลด · ถอนได้ทุกเมื่อ <a class="nowrap" href="privacy.html">รายละเอียด</a></span>
           </label>
+          <h2 class="step-head"><b>2</b>ใส่รูปหน้าของคุณ 1–5 รูป</h2>
           <label class="drop" id="drop">
             <input type="file" id="selfie" accept="image/*" multiple disabled>
             <img id="shot" alt="รูปที่คุณเลือก" hidden>
-            <span class="drop-text"><b>เลือกรูปหน้าของคุณ 1–5 รูป</b><small>ลากมาวางได้ · ต่างมุม ต่างแสง ช่วยให้เจอมากขึ้น</small></span>
+            <span class="drop-text"><span class="slots" aria-hidden="true"><i>+</i><i>+</i><i>+</i><i>+</i><i>+</i></span><small>แตะช่องหรือลากรูปมาวาง · ต่างมุม ต่างแสง ช่วยให้เจอมากขึ้น</small></span>
           </label>
           <div class="noface" id="noface" role="alert" hidden>
             <b id="noface-text"></b>
@@ -237,7 +239,7 @@
           </div>
           <ul class="shots" id="shots" aria-label="รูปที่ใช้ค้น" hidden></ul>
           <div class="sources">
-            <button type="button" class="button primary" id="cam-open" disabled><svg aria-hidden="true"><use href="#i-camera"/></svg>ถ่ายรูป</button>
+            <button type="button" class="button" id="cam-open" disabled><svg aria-hidden="true"><use href="#i-camera"/></svg>ถ่ายรูป</button>
             <button type="button" class="button" id="upload-open" disabled><svg aria-hidden="true"><use href="#i-upload"/></svg>เลือกรูป</button>
           </div>
           <!-- for browsers with no live camera: the phone's own camera app -->
@@ -258,6 +260,8 @@
             <li class="poor"><svg viewBox="0 0 64 64" aria-hidden="true" class="side"><path d="M36 13c-11 0-18 8-18 17l-5 8h6c0 6 3 9 9 9h4M36 13c8 0 14 7 14 17s-6 17-14 17M25 27h.1"/><path d="M10 62c2-10 11-14 22-14s20 4 22 14"/></svg><span><b>✕</b> หันข้าง</span></li>
             <li class="poor"><svg viewBox="0 0 64 64" aria-hidden="true" class="mask"><circle cx="32" cy="30" r="17"/><path d="M25 25h.1M39 25h.1"/><rect x="20" y="32" width="24" height="13" rx="5" class="shade"/><path d="M20 35l-5-4M44 35l5-4"/><path d="M10 62c2-10 11-14 22-14s20 4 22 14"/></svg><span><b>✕</b> มีของบังหน้า</span></li>
           </ul>
+          <details class="more-tips">
+          <summary>คำแนะนำเพิ่มเติม 8 ข้อ</summary>
           <ol class="tips-list">
             <li><b>ใช้ 3–5 รูป</b> ต่างมุมและต่างแสง (หน้าตรง หันเฉียงเล็กน้อย ในร่ม กลางแจ้ง) จะเจอรูปมากกว่าใช้รูปเดียว</li>
             <li><b>ให้หน้าใหญ่ในภาพ</b> หน้าควรกินพื้นที่อย่างน้อยหนึ่งในสามของภาพ ไม่ใช่ภาพไกลทั้งตัว</li>
@@ -269,7 +273,10 @@
             <li><b>ไฟล์ภาพคมชัด</b> ไม่เบลอ ไม่ใช่รูปที่ถูกบีบจนแตก ถ่ายใหม่ด้วยกล้องหน้าแล้วเลือกใช้ก็ได้</li>
           </ol>
           <p class="tips-note">ถ้าไม่เจอ ลองเพิ่มรูปต่างมุม แล้วกด "ใช่รูปเรา" ที่รูปที่เจอ ระบบจะใช้รูปนั้นช่วยหาต่อ</p>
+          </details>
         </details>
+        <h2 class="step-head"><b>3</b>กดค้นหา แล้วดูรูปของคุณ</h2>
+        <button type="button" class="button primary big" id="find-go" disabled>ค้นหารูป</button>
         <p id="status" role="status" aria-live="polite">กำลังโหลดตัวอ่านใบหน้า…</p>
         <progress id="search-progress" class="search-progress" aria-label="ความคืบหน้าการค้น" hidden></progress>
         <button type="button" class="button primary" id="reload-models" hidden>ลองโหลดใหม่</button>
@@ -423,7 +430,12 @@
                   <h2>ดึงรูปจากเพจ Facebook</h2>
                   <span class="pill" id="fb-pill" role="status">ยังไม่เชื่อมต่อ</span>
                 </div>
-                <label for="token">Page access token ของเพจโรงเรียน</label>
+                <div class="saved-sources" id="fb-pages-box" hidden>
+                  <b>เพจที่เชื่อมไว้ในเครื่องนี้</b>
+                  <ul class="drive-albums" id="fb-pages" aria-label="เพจที่เชื่อมไว้"></ul>
+                  <button type="button" class="button primary" id="sync-all" hidden>ดึงทุกเพจ</button>
+                </div>
+                <label for="token">Page access token (วางทีละเพจ เพจที่ตรวจผ่านจะเข้ารายการด้านบน)</label>
                 <div class="row">
                   <input type="password" id="token" autocomplete="off" spellcheck="false" placeholder="วางโทเคนที่นี่">
                   <button type="button" class="button small" id="token-eye" aria-pressed="false">แสดง</button>
@@ -498,9 +510,15 @@
                 </div>
                 <label for="drive-folder">ลิงก์โฟลเดอร์ใน Drive</label>
                 <input type="text" id="drive-folder" autocomplete="off" spellcheck="false" placeholder="วางลิงก์โฟลเดอร์ตรงนี้" aria-describedby="drive-link"><p class="drive-link" id="drive-link" role="status"></p>
+                <div class="row drive-name-row"><input type="text" id="drive-name" maxlength="80" autocomplete="off" placeholder="ตั้งชื่อ เช่น กีฬาสี 2569" aria-label="ชื่อโฟลเดอร์"><button type="button" class="button small" id="drive-save">บันทึกลิงก์นี้ไว้ในรายการ</button></div>
+                <div class="saved-sources">
+                  <b>โฟลเดอร์ที่บันทึกไว้</b> <small>ติ๊กได้หลายโฟลเดอร์ แล้วกดตรวจพร้อมกัน · แอดมินทุกเครื่องเห็นรายการเดียวกัน</small>
+                  <p class="note" id="drive-saved-empty">ยังไม่มี วางลิงก์ ตั้งชื่อ แล้วกดบันทึก</p>
+                  <ul class="drive-albums" id="drive-saved" aria-label="โฟลเดอร์ที่บันทึกไว้" hidden></ul>
+                </div>
                 <p class="note">ไฟล์ที่ดึงได้: JPG, PNG, WebP (HEIC ข้าม) · การเชื่อมอยู่ได้ราว 1 ชั่วโมง ไม่ถูกเก็บในฐานข้อมูล · ดึงรูปเมื่อโรงเรียนแจ้งนักเรียนและผู้ปกครองตาม<a href="privacy.html">นโยบายความเป็นส่วนตัว</a>แล้ว</p>
                 <div class="row">
-                  <button type="button" class="button" id="drive-check" disabled>1. ตรวจรูปในโฟลเดอร์</button>
+                  <button type="button" class="button" id="drive-check" disabled>1. ตรวจรูป (ลิงก์ที่วาง + ที่ติ๊ก)</button>
                   <button type="button" class="button primary" id="drive-go" disabled>2. ดึงรูป</button>
                   <button type="button" class="button" id="drive-stop" hidden>หยุด</button>
                 </div>
@@ -664,6 +682,6 @@
   <script type="module" src="fx.js"></script>
   <script type="module" src="pwa.js"></script>
   <script type="module" src="story.js?v=02d8ff2c"></script>
-  <script type="module" src="app.js?v=51a6f35c"></script>
+  <script type="module" src="app.js?v=f75f740a"></script>
 </body>
 </html>

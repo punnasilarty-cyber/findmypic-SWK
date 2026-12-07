@@ -896,7 +896,7 @@ $('space-check').onclick = () => checkSpace();
 let libraryOk = false;
 // each part loads on its own: one that fails is named, the rest still show
 async function loadAdmin() {
-  const parts = [['รายการรูป', loadLibrary], ['คำขอลบ', loadRequests], ['ผู้ใช้', loadPeople], ['การเข้าถึง', loadAccess], ['พื้นที่', checkSpace], ['ข้อความจากผู้ใช้', loadNotes]];
+  const parts = [['รายการรูป', loadLibrary], ['โฟลเดอร์ Drive', loadDriveFolders], ['คำขอลบ', loadRequests], ['ผู้ใช้', loadPeople], ['การเข้าถึง', loadAccess], ['พื้นที่', checkSpace], ['ข้อความจากผู้ใช้', loadNotes]];
   const done = await Promise.allSettled(parts.map(([, load]) => load()));
   libraryOk = done[0].status === 'fulfilled';
   const failed = parts.filter((_, i) => done[i].status === 'rejected').map(([name]) => name);
@@ -1306,38 +1306,67 @@ function busy(on) {
   driveButtons();
   $('check-button').disabled = $('token').disabled = $('fb-source').disabled = $('sync-fresh').disabled = on;
   $('sync-button').disabled = on || !ready || !isStaff || !fbToken;
+  $('fb-pages-box').inert = on;
 }
 
 // the token is kept for this tab (survives a reload); ticking the box keeps it on this device
 // until sign-out
-const TOKEN_KEY = 'findmypic-srw-fb-token';
+const TOKEN_KEY = 'findmypic-srw-fb-token'; // the single token kept before the list; read once, then replaced
+const PAGES_KEY = 'findmypic-srw-fb-pages';
 let fbToken = null;
-function dropSaved() {
-  sessionStorage.removeItem(TOKEN_KEY);
-  localStorage.removeItem(TOKEN_KEY);
+let fbPages = []; // { id, name, token }, the Page last connected first
+// kept for this tab (survives a reload); ticking the box keeps the list on this device until sign-out
+function storePages() {
+  for (const store of [sessionStorage, localStorage]) {
+    store.removeItem(PAGES_KEY);
+    store.removeItem(TOKEN_KEY);
+  }
+  if (fbPages.length) ($('token-keep').checked ? localStorage : sessionStorage).setItem(PAGES_KEY, JSON.stringify(fbPages));
+  pagesList();
 }
-function saveToken() {
-  dropSaved();
-  ($('token-keep').checked ? localStorage : sessionStorage).setItem(TOKEN_KEY, fbToken);
+function rememberPage(page, token) {
+  fbPages = [{ id: page.id, name: page.name, token }, ...fbPages.filter((p) => p.id !== page.id)];
+  storePages();
 }
 function forgetToken() {
-  dropSaved();
+  fbPages = [];
+  storePages();
   disconnect();
 }
 function restoreToken() {
-  const kept = localStorage.getItem(TOKEN_KEY);
-  const saved = kept ?? sessionStorage.getItem(TOKEN_KEY);
+  const store = localStorage.getItem(PAGES_KEY) || localStorage.getItem(TOKEN_KEY) ? localStorage : sessionStorage;
+  try {
+    fbPages = JSON.parse(store.getItem(PAGES_KEY)) ?? [];
+  } catch {
+    fbPages = [];
+  }
+  pagesList();
+  const token = fbPages[0]?.token ?? store.getItem(TOKEN_KEY);
   // auth events repeat, so leave a connection or a running check alone
-  if (!saved || fbToken || $('sync').dataset.state === 'checking') return;
-  $('token-keep').checked = !!kept;
-  $('token').value = saved;
+  if (!token || fbToken || $('sync').dataset.state === 'checking') return;
+  $('token-keep').checked = store === localStorage;
+  $('token').value = token;
   $('sync').requestSubmit();
 }
-$('token-keep').onchange = () => {
-  if (fbToken) saveToken();
-  // unticking must take it off this device even while not connected
-  else if (!$('token-keep').checked) localStorage.removeItem(TOKEN_KEY);
-};
+$('token-keep').onchange = storePages;
+function pagesList() {
+  $('fb-pages').replaceChildren(...fbPages.map((p) => {
+    const now = Boolean(fbToken) && p.id === fbPage;
+    const use = el('button', { type: 'button', className: 'button small', textContent: now ? 'ใช้อยู่' : 'ใช้เพจนี้', disabled: now });
+    use.onclick = () => connectFb(p.token);
+    const drop = el('button', { type: 'button', className: 'button small', textContent: 'ลบ' });
+    drop.onclick = () => {
+      if (!confirm(`เอาเพจ "${p.name}" ออกจากรายการในเครื่องนี้? รูปที่ดึงมาแล้วยังอยู่ในคลัง`)) return;
+      fbPages = fbPages.filter((x) => x.id !== p.id);
+      storePages();
+      if (now) disconnect();
+    };
+    return el('li', {}, el('span', { textContent: p.name }), el('span', { className: 'row' }, use, drop));
+  }));
+  $('fb-pages-box').hidden = !fbPages.length;
+  $('sync-all').hidden = fbPages.length < 2;
+  $('sync-all').textContent = `ดึงทุกเพจ (${fbPages.length} เพจ)`;
+}
 let stopSync = false;
 let fbPage = null;
 const PILL = { idle: 'ยังไม่เชื่อมต่อ', checking: 'กำลังตรวจ…', ok: 'เชื่อมต่อสำเร็จ', fail: 'เชื่อมต่อไม่สำเร็จ', expired: 'หมดอายุ' };
@@ -1426,6 +1455,7 @@ function disconnect() {
   fbToken = null;
   $('fb-page').hidden = true;
   busy(false);
+  pagesList();
 }
 
 $('token-eye').onclick = () => {
@@ -1435,10 +1465,13 @@ $('token-eye').onclick = () => {
   $('token-eye').setAttribute('aria-pressed', show);
 };
 
-$('sync').onsubmit = async (e) => {
-  e.preventDefault();
-  const token = $('token').value.trim();
-  if (!token) return fbState('fail', 'วางโทเคนก่อน');
+// true when the token reaches its Page
+async function connectFb(token) {
+  if (!token) {
+    fbState('fail', 'วางโทเคนก่อน');
+    return false;
+  }
+  let ok = false;
   disconnect();
   $('fb-count').hidden = true;
   $('sync-status').textContent = '';
@@ -1448,26 +1481,35 @@ $('sync').onsubmit = async (e) => {
     const page = await checkToken(token);
     fbToken = token;
     fbPage = page.id;
-    saveToken();
+    rememberPage(page, token);
     $('token').value = '';
     $('token').placeholder = 'เชื่อมต่อแล้ว วางโทเคนใหม่เพื่อเปลี่ยน';
     showPage(page);
     const lacking = missing(page.scopes);
     fbState('ok', lacking.length ? `โทเคนยังไม่มีสิทธิ์ ${lacking.join(', ')} อาจดึงรูปไม่ได้` : '');
     loadAlbums(token);
+    ok = true;
   } catch (error) {
     const why = explain(error);
-    if (why.state === 'expired') dropSaved();
+    if (why.state === 'expired') {
+      fbPages = fbPages.filter((p) => p.token !== token);
+      storePages();
+    }
     fbState(why.state, why.text);
   }
   busy(false);
+  return ok;
+}
+$('sync').onsubmit = (e) => {
+  e.preventDefault();
+  connectFb($('token').value.trim());
 };
 
 $('sync-stop').onclick = () => {
   stopSync = true;
   $('sync-stop').disabled = true;
 };
-$('sync-button').onclick = async () => {
+async function syncPage() {
   if (!fbToken) return;
   if (!libraryOk) return ($('sync-status').textContent = 'รายการรูปในคลังยังโหลดไม่สำเร็จ กด "ลองใหม่" ด้านบนก่อนดึง');
   resetTotal();
@@ -1582,6 +1624,27 @@ $('sync-button').onclick = async () => {
   $('sync-stop').hidden = true;
   busy(false);
   await loadAdmin();
+}
+$('sync-button').onclick = syncPage;
+// every saved Page in turn, each from all its posts and albums; "หยุด" ends the whole run
+let syncingAll = false;
+$('sync-all').onclick = async () => {
+  if (syncingAll) return;
+  syncingAll = true;
+  stopSync = false;
+  const notes = [];
+  for (const p of [...fbPages]) {
+    if (stopSync) break;
+    if (!(await connectFb(p.token))) {
+      notes.push(`${p.name}: เชื่อมไม่ได้ (${$('fb-message').textContent})`);
+      continue;
+    }
+    $('fb-source').value = 'all';
+    await syncPage();
+    notes.push(`${p.name}: ${$('sync-status').textContent}`);
+  }
+  $('sync-status').textContent = notes.join(' · ');
+  syncingAll = false;
 };
 
 // --- admin: photos from a Google Drive folder ---
@@ -1602,6 +1665,56 @@ function driveRefresh() {
 // what the last check of the folder found; cleared when the link changes
 let driveFound = null;
 let driveBusy = false;
+let driveSaved = []; // { id, name } from the database, the same on every admin's computer
+const driveTicked = new Set();
+async function loadDriveFolders() {
+  const { data, error } = await sb.from('drive_folders').select('id, name').order('added_at');
+  if (error) throw error;
+  driveSaved = data;
+  for (const id of driveTicked) if (!data.some((f) => f.id === id)) driveTicked.delete(id);
+  driveSavedList();
+}
+function driveSavedList() {
+  $('drive-saved').replaceChildren(...driveSaved.map((f) => {
+    const box = el('input', { type: 'checkbox', checked: driveTicked.has(f.id) });
+    box.onchange = () => {
+      if (box.checked) driveTicked.add(f.id);
+      else driveTicked.delete(f.id);
+      driveReset();
+    };
+    const drop = el('button', { type: 'button', className: 'button small', textContent: 'ลบ' });
+    drop.onclick = async () => {
+      if (!confirm(`เอา "${f.name}" ออกจากรายการ? รูปที่ดึงมาแล้วยังอยู่ในคลัง`)) return;
+      const { error } = await sb.from('drive_folders').delete().eq('id', f.id);
+      if (error) return driveSay(`ลบไม่สำเร็จ: ${error.message}`);
+      driveTicked.delete(f.id);
+      await loadDriveFolders();
+      driveReset();
+    };
+    return el('li', {}, el('label', {}, box, el('span', { textContent: f.name })), drop);
+  }));
+  $('drive-saved').hidden = !driveSaved.length;
+  $('drive-saved-empty').hidden = driveSaved.length > 0;
+}
+function driveReset() {
+  driveFound = null;
+  $('drive-count').hidden = $('drive-albums').hidden = $('drive-pick').hidden = true;
+  driveSay('');
+  driveButtons();
+}
+$('drive-save').onclick = async () => {
+  const id = folderId($('drive-folder').value);
+  const name = $('drive-name').value.trim();
+  if (!id) return driveSay('วางลิงก์โฟลเดอร์ก่อน แล้วค่อยบันทึก');
+  if (!name) return driveSay('ตั้งชื่อให้โฟลเดอร์ก่อน เช่น กีฬาสี 2569');
+  const { error } = await sb.from('drive_folders').upsert({ id, name });
+  if (error) return driveSay(`บันทึกไม่สำเร็จ: ${error.message}`);
+  driveTicked.add(id);
+  $('drive-name').value = $('drive-folder').value = '';
+  $('drive-folder').oninput();
+  await loadDriveFolders().catch((e) => driveSay(e.message));
+  driveSay(`บันทึก "${name}" แล้ว และติ๊กไว้ให้ตรวจ`);
+};
 const driveChosen = () => (driveFound?.photos ?? []).filter((p) => !driveFound.off.has(p.folder));
 function driveFresh() {
   const have = knownIds();
@@ -1673,10 +1786,7 @@ $('drive-folder').oninput = () => {
   const ok = Boolean(folderId(text));
   $('drive-folder').setAttribute('aria-invalid', Boolean(text) && !ok);
   $('drive-link').textContent = !text ? '' : ok ? '✓ ได้ลิงก์โฟลเดอร์แล้ว กดปุ่ม 1 ได้เลย' : '✗ ไม่ใช่ลิงก์โฟลเดอร์ ลิงก์ต้องมีคำว่า /folders/';
-  driveFound = null;
-  $('drive-count').hidden = $('drive-albums').hidden = $('drive-pick').hidden = true;
-  driveSay('');
-  driveButtons();
+  driveReset();
 };
 function driveStart() {
   busy(true);
@@ -1687,8 +1797,9 @@ const driveShow = (n) => Object.entries(n).forEach(([key, v]) => ($(`drive-${key
 
 // step 1: list the folder only, nothing is downloaded or saved
 $('drive-check').onclick = async () => {
-  const root = folderId($('drive-folder').value);
-  if (!root) return driveSay('วางลิงก์โฟลเดอร์ Google Drive ก่อน (ลิงก์ที่มีคำว่า /folders/)');
+  const typed = folderId($('drive-folder').value);
+  const roots = [...new Set([...driveTicked, ...(typed ? [typed] : [])])];
+  if (!roots.length) return driveSay('วางลิงก์โฟลเดอร์ หรือติ๊กโฟลเดอร์ที่บันทึกไว้ก่อน');
   if (!libraryOk) return driveSay('รายการรูปในคลังยังโหลดไม่สำเร็จ กด "ลองใหม่" ด้านบนก่อนตรวจ');
   const token = driveAccess();
   if (!token) return driveSay('การเชื่อม Drive หมดอายุ กด "เชื่อม Google Drive" ใหม่');
@@ -1701,10 +1812,13 @@ $('drive-check').onclick = async () => {
   let unreadable = 0;
   let message;
   try {
-    for await (const item of drivePhotos(token, root, fetch, () => unreadable++)) {
+    for (const root of roots) {
+      for await (const item of drivePhotos(token, root, fetch, () => unreadable++)) {
+        if (stopDrive) break;
+        photos.set(item.id, item); // a folder inside another saved one is counted once
+        if (photos.size % 100 === 0) driveSay(`กำลังตรวจโฟลเดอร์… เจอแล้ว ${photos.size.toLocaleString('th-TH')} รูป`);
+      }
       if (stopDrive) break;
-      photos.set(item.id, item);
-      if (photos.size % 100 === 0) driveSay(`กำลังตรวจโฟลเดอร์… เจอแล้ว ${photos.size.toLocaleString('th-TH')} รูป`);
     }
     driveFound = { photos: [...photos.values()], unreadable, off: new Set() };
     const folders = driveList();
@@ -1924,10 +2038,11 @@ $('add-admin').onsubmit = async (e) => {
 const MAX_SELFIES = 5;
 let scanning = false;
 let pending = null;
+let wanted = false; // the search button was pressed and the search has not started yet
 let lastQuery = null; // the combined 512 numbers, kept only on this page to search again wider
 let searchedAt = 'normal';
 function refreshButton() {
-  $('selfie').disabled = $('cam-open').disabled = $('upload-open').disabled = scanning;
+  $('selfie').disabled = $('cam-open').disabled = $('upload-open').disabled = $('find-go').disabled = scanning;
 }
 function clearShots() {
   for (const img of $('shots').querySelectorAll('img')) URL.revokeObjectURL(img.src);
@@ -1935,6 +2050,7 @@ function clearShots() {
   $('shots').hidden = true;
 }
 function clearSearch() {
+  wanted = false;
   $('results').hidden = true;
   $('noface').hidden = true;
   lastQuery = null;
@@ -1951,7 +2067,7 @@ $('consent').onchange = () => {
   if ($('consent').checked) return tryStart();
   pending = null;
   clearSearch();
-  status('เลือกรูปหน้าของคุณ แล้วติ๊กยินยอมเพื่อค้นหา');
+  status('เลือกรูปหน้าของคุณ ติ๊กยินยอม แล้วกดค้นหารูป');
 };
 function pick(files) {
   if (scanning) return;
@@ -1966,21 +2082,29 @@ function pick(files) {
   if (files.length > MAX_SELFIES) status(`ใช้ ${MAX_SELFIES} รูปแรก`);
   tryStart();
 }
+$('find-go').onclick = () => {
+  if (!pending) return status('เลือกรูปหน้าของคุณก่อน ในขั้นที่ 2');
+  wanted = true;
+  tryStart();
+};
 function tryStart() {
   $('consent').parentElement.classList.toggle('ask', !!pending && !$('consent').checked);
   if (!pending) {
     if (ready) status('');
     return;
   }
-  if (!$('consent').checked) return status('ติ๊กยินยอมด้านบน แล้วระบบจะค้นให้ทันที');
+  if (!$('consent').checked) {
+    wanted = false;
+    return status('ติ๊กยินยอมในขั้นที่ 1 แล้วกดค้นหารูป');
+  }
+  if (!wanted) return status('พร้อมแล้ว กดปุ่มค้นหารูป');
   if (!ready) {
     // a failed load keeps its own message and reload button
     if ($('reload-models').hidden) status('กำลังโหลดตัวอ่านใบหน้า จะค้นให้เองเมื่อพร้อม');
     return;
   }
-  const files = pending;
-  pending = null;
-  useFiles(files);
+  wanted = false;
+  useFiles(pending); // kept, so the button can search the same photos again
 }
 
 // only these 512 numbers leave the device, never the image

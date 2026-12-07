@@ -491,7 +491,7 @@ progress { display: block; width: 100%; height: 10px; margin-top: 12px; accent-c
 .source p { margin: 0 0 4px; color: var(--muted); }
 .source a { display: block; margin: 0 0 4px; color: var(--text); font-weight: 700; }
 .source blockquote { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin: 0 0 6px; padding-left: 8px; border-left: 3px solid var(--line, #d9d8de); color: var(--text); white-space: pre-line; }
-#album-name, #drive-folder { width: 100%; box-sizing: border-box; }
+#album-name, #drive-folder, #drive-name { width: 100%; box-sizing: border-box; }
 .scanner summary { color: #fff; }
 .scanner #results figcaption { white-space: normal; }
 
@@ -521,7 +521,7 @@ progress { display: block; width: 100%; height: 10px; margin-top: 12px; accent-c
 }
 
 #google { width: 100%; justify-content: center; }
-#album-name, #drive-folder { min-height: 44px; padding: 6px 12px; margin-bottom: 10px; font: inherit; border: 1.5px solid #bdb9aa; border-radius: 10px; background: #fff; color: #222228; }
+#album-name, #drive-folder, #drive-name { min-height: 44px; padding: 6px 12px; margin-bottom: 10px; font: inherit; border: 1.5px solid #bdb9aa; border-radius: 10px; background: #fff; color: #222228; }
 
 /* two plain steps: a switch, then two big choices */
 .actions { gap: 10px; }
@@ -1251,3 +1251,34 @@ main .login .safe-login { font-size: 15px; font-weight: 500; line-height: 1.7; }
 :root main .finder .fresh { font-size: 15px; font-weight: 500; color: #fff; }
 main .story-foot p { color: #fff; font-size: 15px; font-weight: 500; }
 @media (max-width: 700px) { main .story-foot p:last-child { font-size: 13px; } }
+/* the search page, one step at a time: consent, photos, results */
+main #finder-body .me-bar { justify-self: center; width: fit-content; max-width: 100%; margin-inline: auto; gap: 10px; padding: 5px 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.14); }
+main #finder-body #me-logout { min-height: 34px; padding: 4px 14px; border-radius: 99px; border: 1px solid rgba(255, 255, 255, 0.5); background: transparent; color: #fff; }
+main #finder-body .step-head { display: flex; align-items: center; gap: 10px; margin: 18px 0 10px; font-size: 18px; line-height: 1.4; text-align: left; color: #fff; }
+main #finder-body .step-head b { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; background: #ffd23f; color: #0b3a1c; text-shadow: none; }
+main #finder-body .agree { align-items: center; gap: 14px; margin: 0; padding: 14px; border: 2px solid #ffd23f; border-radius: 16px; background: #fff; color: #10291a; font-size: 15px; font-weight: 500; line-height: 1.65; text-shadow: none; }
+main #finder-body .agree a { color: #0b5a2a; text-decoration: underline; font-weight: 700; }
+main #finder-body .agree.ask { outline: 4px solid #ff8a3d; outline-offset: 2px; background: #fff7dd; color: #10291a; }
+main #finder-body #consent { appearance: none; position: relative; flex: none; width: 50px; height: 30px; margin: 0; border-radius: 99px; background: #98a79d; cursor: pointer; transition: background 0.2s; }
+main #finder-body #consent::after { content: ''; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); transition: translate 0.2s; }
+main #finder-body #consent:checked { background: #14913f; }
+main #finder-body #consent:checked::after { translate: 20px 0; }
+.fx main #finder-body #drop::before, main #finder-body .drop-text::before { content: none; }
+main #finder-body .drop:not(:has(#shot:not([hidden]))) { min-height: 0; padding: 0; border: 0; background: none; }
+main #finder-body .drop.over .slots i { border-color: #ffd23f; background: rgba(255, 210, 63, 0.2); }
+.drop-text .slots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; width: 100%; }
+.drop-text .slots i { display: grid; place-items: center; aspect-ratio: 3 / 4; border: 2px dashed rgba(255, 255, 255, 0.45); border-radius: 12px; font-style: normal; font-size: 24px; color: rgba(255, 255, 255, 0.65); }
+.drop-text .slots i:first-child { border-color: #ffd23f; color: #ffd23f; }
+main #finder-body .drop-text { width: 100%; }
+main #finder-body .drop-text small { font-size: 14px; color: #eafbe8; }
+main #finder-body #find-go { width: 100%; justify-content: center; }
+main #finder-body #cam-open, main #finder-body #upload-open { border-radius: 99px; border: 1.5px solid rgba(255, 255, 255, 0.6); background: transparent; color: #fff; box-shadow: none; }
+main #finder-body #cam-open:hover:not(:disabled), main #finder-body #upload-open:hover:not(:disabled) { background: rgba(255, 255, 255, 0.14); }
+.selfie-tips .more-tips { margin-top: 10px; }
+/* saved Pages and Drive folders in the admin */
+.saved-sources { display: grid; gap: 6px; margin: 4px 0 12px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; }
+.saved-sources small { color: var(--muted); }
+.saved-sources .drive-albums { margin: 0; }
+.saved-sources .row { flex-wrap: nowrap; gap: 6px; margin: 0; }
+.drive-name-row { flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.drive-name-row input { flex: 1 1 200px; margin: 0; }
