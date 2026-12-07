@@ -520,7 +520,7 @@ $('memories-save').onclick = async () => {
   const c = el('canvas', { width: 1080, height: 1350 });
   const g = c.getContext('2d');
   const sky = g.createLinearGradient(0, 0, 1080, 1350);
-  sky.addColorStop(0, '#043c05');
+  sky.addColorStop(0, '#06261a');
   sky.addColorStop(1, '#2a2f0a');
   g.fillStyle = sky;
   g.fillRect(0, 0, 1080, 1350);
@@ -553,7 +553,7 @@ $('memories-save').onclick = async () => {
     g.beginPath();
     g.roundRect(120, y - 70, 840, 100, 24);
     g.fill();
-    g.fillStyle = '#b4d4b1';
+    g.fillStyle = '#bbd0c1';
     g.font = font(32, 400);
     g.fillText(k, 160, y - 10);
     g.fillStyle = '#ffffff';
@@ -566,7 +566,7 @@ $('memories-save').onclick = async () => {
   g.fillStyle = '#f7c600';
   g.font = font(30, 400);
   g.fillText(w.first ? `${thaiDay(w.first)} – ${thaiDay(w.last)}` : SCHOOL_NAME, 540, 1200);
-  g.fillStyle = '#799877';
+  g.fillStyle = '#819487';
   g.font = font(26, 400);
   g.fillText(SCHOOL_NAME, 540, 1260);
   c.toBlob((blob) => {

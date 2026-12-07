@@ -6,9 +6,9 @@ from PIL import Image, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W, H, CELL, CELLS = 384, 512, 256, 8  # a card is 3:4 on screen, stored squeezed into a square cell
-SKIES = [('#187818', '#c6f0b8'), ('#f7c600', '#fff2b8'), ('#0ead00', '#eefbc4'), ('#189018', '#8fdc7c'),
-         ('#ff9d00', '#ffe9a0'), ('#48c018', '#fff6cc')]
-SHIRTS = ['#ffffff', '#f7c600', '#187818', '#0ead00', '#ffd94a', '#186018', '#60d818', '#e0a100']
+SKIES = [('#0f6b43', '#bfe8cd'), ('#f7c600', '#fff2b8'), ('#2e8b57', '#e6f6c9'), ('#14533a', '#8fd0a8'),
+         ('#e0a100', '#ffe9a0'), ('#3f9d6a', '#fff6cc')]
+SHIRTS = ['#ffffff', '#f7c600', '#14633f', '#2e8b57', '#ffd94a', '#0f4d33', '#8cc63f', '#e0a100']
 HAIR, SKIN = '#2b2530', '#e8b48c'
 
 
@@ -52,7 +52,7 @@ def group(d):
 def stage(d):
     d.rectangle([0, 0, W, 300], fill='#f6ecd9')
     bunting(d, 24)
-    d.rounded_rectangle([50, 90, W - 50, 190], radius=14, fill=random.choice(['#187818', '#186018', '#0ead00']))
+    d.rounded_rectangle([50, 90, W - 50, 190], radius=14, fill=random.choice(['#14633f', '#0f4d33', '#2e8b57']))
     for y, w in ((122, 190), (152, 130)):
         d.rounded_rectangle([W / 2 - w / 2, y, W / 2 + w / 2, y + 14], radius=7, fill='#ffe27a')
     d.rectangle([0, 270, W, 300], fill='#c0392b')
