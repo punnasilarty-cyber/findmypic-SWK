@@ -1331,12 +1331,22 @@ main #signed .kpis .alert dt svg { background: #0b3a1c; color: #ffd23f; }
 :root[data-theme='dark'] main #signed :is(input[type='text'], input[type='email'], input[type='password'], input[type='search'], select, textarea):not(#drive-folder) { background: #17171d; border: 1px solid #4a4955; color: #edecf2; }
 :root[data-theme='dark'] main #signed :is(input, textarea)::placeholder { color: #8d8b97; }
 
-/* the optional silk theme: silk.js adds the canvas the first time it is switched on */
-canvas.silk { display: none; position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; margin: 0; pointer-events: none; }
-html.silk-on canvas.silk { display: block; }
-:root[data-theme='dark'] canvas.silk { filter: brightness(0.72) saturate(1.05); }
-.silk-toggle { display: flex; align-items: center; justify-content: center; gap: 6px; flex: none; min-width: 40px; height: 40px; padding: 0 12px; border: 1.5px solid rgba(255, 255, 255, 0.22); border-radius: 99px; background: none; color: #fff; font: inherit; font-size: 0.9rem; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s; }
-.silk-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-.silk-toggle:hover { color: var(--yellow); border-color: var(--yellow); }
-.silk-toggle[aria-pressed='true'] { background: linear-gradient(135deg, #fff2a0, #f5b800); border-color: #f5b800; color: #063b1c; }
-@media (max-width: 700px) { .silk-toggle { padding: 0; width: 40px; } .silk-toggle span { display: none; } }
+/* optional backgrounds: themes.js adds the canvas the first time one is picked */
+canvas.bg-art { display: none; position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; margin: 0; pointer-events: none; }
+html.bg-on canvas.bg-art { display: block; }
+:root[data-theme='dark'] canvas.bg-art { filter: brightness(0.8) saturate(1.05); }
+.bg-button { display: grid; place-items: center; flex: none; width: 32px; height: 32px; padding: 0; border: 1.5px solid rgba(255, 255, 255, 0.22); border-radius: 99px; background: none; color: #fff; cursor: pointer; transition: color 0.2s, border-color 0.2s; }
+.bg-button svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.bg-button:hover { color: var(--yellow); border-color: var(--yellow); }
+.bg-menu { position: fixed; inset: 70px 8px auto auto; margin: 0; padding: 8px; width: min(344px, calc(100vw - 16px)); max-height: calc(100dvh - 150px); overflow: auto; grid-template-columns: 1fr 1fr; gap: 2px; border: 1px solid rgba(247, 198, 0, 0.45); border-radius: 18px; background: rgba(12, 14, 13, 0.96); color: #fff; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55); }
+.bg-menu:popover-open { display: grid; }
+.bg-menu button { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 7px 8px; font-size: 0.9rem; border: 0; border-radius: 12px; background: none; color: inherit; font-family: inherit; line-height: 1.4; text-align: left; cursor: pointer; }
+.bg-menu button:hover { background: rgba(255, 255, 255, 0.1); }
+.bg-menu button[aria-pressed='true'] { background: rgba(247, 198, 0, 0.18); color: #ffe27a; }
+.bg-menu i { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.35); }
+.bg-menu [data-bg='plain'] i { background: linear-gradient(160deg, #0a8a3c 40%, #013a1a); }
+.bg-menu [data-bg='silk'] i { background: linear-gradient(150deg, #0c7a38 30%, #b6ee3c 55%, #e8ab1c 70%, #04361c); }
+.bg-menu [data-bg='space'] i { background: radial-gradient(circle at 50% 115%, #0b5a45 42%, #7dffc0 46%, transparent 55%), radial-gradient(circle at 30% 35%, #b98a2a, #12432f 45%, #050b18); }
+.bg-menu [data-bg='aurora'] i { background: linear-gradient(175deg, #07102c 10%, #6a3fc0 32%, #17c8b0 52%, #2bff8a 64%, #04141a 66%); }
+.bg-menu [data-bg='sunset'] i { background: linear-gradient(180deg, #1a1046, #7a2268 35%, #e0486a 55%, #ffab45 70%, #3a1248 72%); }
+.bg-menu [data-bg='sakura'] i { background: radial-gradient(circle at 35% 35%, #ffd3de 14%, #f06a99 30%, transparent 32%), radial-gradient(circle at 70% 68%, #ffc2d2 12%, transparent 14%), linear-gradient(180deg, #1a0c30, #a04262); }
