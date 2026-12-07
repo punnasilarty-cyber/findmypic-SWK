@@ -1285,7 +1285,7 @@ main #finder-body #cam-open:hover:not(:disabled), main #finder-body #upload-open
 
 /* admin: one solid sheet, so nothing has to be read against the busy background */
 main #signed { --bg: #fff; --soft: #eef4e9; --card: #fff; --line: #cfdfcb; --field: #9db8a4; --text: #10291a; --text-2: #1f3427; --muted: #33493c; --yellow-soft: #fff4cf; padding: 16px; border-radius: 24px; background: #e6f1e6; color: var(--text); text-shadow: none; box-shadow: 0 24px 48px -26px rgba(0, 30, 10, 0.75); }
-:root[data-theme='dark'] main #signed { padding: 0; border-radius: 0; background: none; box-shadow: none; --bg: #0b0b0c; --soft: #151517; --card: #151517; --line: #33323b; --field: #4a4955; --text: #edecf2; --text-2: #c6c4cf; --muted: #9d9ba7; --yellow: #f7c600; --yellow-soft: #2e2810; }
+:root[data-theme='dark'] main #signed { background: #0b0b0c; --bg: #0b0b0c; --soft: #151517; --card: #151517; --line: #33323b; --field: #4a4955; --text: #edecf2; --text-2: #c6c4cf; --muted: #9d9ba7; --yellow: #f7c600; --yellow-soft: #2e2810; }
 main #signed :is(h2, h3) { color: var(--text); }
 main #signed :is(.account, .card, .item, .kpis div) { background: var(--card); border: 1px solid var(--line); box-shadow: 0 2px 10px -6px rgba(0, 30, 10, 0.35); }
 main #signed .tabs { position: sticky; top: 71px; z-index: 5; gap: 6px; margin: 12px 0 18px; padding: 6px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: 0 10px 20px -14px rgba(0, 30, 10, 0.7); }
@@ -1316,9 +1316,7 @@ main #signed .kpis .alert dt svg { background: #0b3a1c; color: #ffd23f; }
   main #signed .kpis dt { flex-direction: column; align-items: flex-start; gap: 6px; font-size: 13.5px; }
   main #signed .kpis dd { font-size: 27px; white-space: nowrap; }
 }
-/* dark admin, as on the Sangkha site: black page, charcoal cards, yellow top edge */
-:root[data-theme='dark'] main:has(> [data-page='admin']:not([hidden])) { background: #0b0b0c; }
-:root[data-theme='dark'] main:has(> [data-page='admin']:not([hidden]))::before, :root[data-theme='dark'] main:has(> [data-page='admin']:not([hidden]))::after { display: none; }
+/* dark admin, as on the Sangkha site: black sheet, charcoal cards, yellow top edge; the scenery stays behind */
 :root[data-theme='dark'] main [data-page='admin'] .card { --bg: #151517; --soft: #1d1d22; --card: #151517; --line: #33323b; --text: #edecf2; background: #151517; border: 1px solid #33323b; border-top: 4px solid #f7c600; border-radius: 8px; box-shadow: none; }
 :root[data-theme='dark'] main #signed .card { background: #151517; border: 1px solid #33323b; border-top: 4px solid #f7c600; border-radius: 8px; box-shadow: none; }
 :root[data-theme='dark'] main #signed :is(.account, .item, .kpis div, .tabs) { background: #151517; border-color: #33323b; box-shadow: none; }
