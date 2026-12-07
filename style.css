@@ -1195,7 +1195,7 @@ a, button, summary, label, select, input, .button, .upload span { touch-action: 
    The background of the school's homecoming poster (bg.svg), in both modes: white lettering on green, white or deep green cards */
 body, :root[data-theme='dark'] body, :root[data-theme='dark']:has([data-page='']:not([hidden]) .story:not([hidden])) body { background: #06641f; }
 main { --bg: #0a6b2e; --soft: rgba(255, 255, 255, 0.12); --card: rgba(255, 255, 255, 0.12); --line: rgba(255, 255, 255, 0.28); --field: #cfe6d3; --text: #fff; --text-2: #eaf8e8; --muted: #d3efd3; --black: #03481c; --yellow: #ffd23f; --yellow-hover: #ffde6b; --yellow-deep: #d99a00; --yellow-soft: rgba(255, 210, 63, 0.2); color: var(--text); }
-main::before { content: ''; position: fixed; inset: -4%; z-index: -1; pointer-events: none; background: url(bg.svg) center / 100% 100% no-repeat; }
+main::before { content: ''; position: fixed; inset: -4%; z-index: -1; pointer-events: none; background: url(bg.svg?v=253059f1) center / 100% 100% no-repeat; }
 :root[data-theme='dark'] main::before { filter: brightness(0.72) saturate(1.05); }
 html.fx main::before { animation: wash 16s ease-in-out infinite alternate; }
 @keyframes wash { to { transform: scale(1.06); } }
@@ -1227,3 +1227,16 @@ main .login-logo { width: 140px; height: 140px; margin: 4px 0 8px; filter: drop-
 .emblem img { padding: 0; }
 .emblem::after { border: 2px dashed var(--yellow-deep); inset: -20px; }
 .mark.logo { width: 50px; height: 50px; }
+/* more depth in the light: a lit top edge and a soft gold rim on the green panels, richer gold on buttons and strokes */
+:root main .finder.finder, main .assure article, :root main .maker.maker { border-color: transparent; background: radial-gradient(130% 75% at 50% 0%, rgba(38, 170, 84, 0.92), rgba(4, 104, 45, 0.9) 45%, rgba(1, 55, 25, 0.92)) padding-box, linear-gradient(160deg, rgba(255, 250, 205, 0.95), rgba(255, 205, 55, 0.7) 22%, rgba(130, 220, 110, 0.35) 55%, rgba(255, 214, 80, 0.75)) border-box; box-shadow: 0 0 48px -14px rgba(255, 224, 100, 0.55), 0 30px 56px -28px rgba(0, 30, 10, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.28); }
+main :is(.finder h1, #school-title, #maker-title)::after { background: linear-gradient(90deg, transparent, #fff3a6 22%, #ffcb2b 55%, #e89a08 76%, transparent); box-shadow: 0 0 14px rgba(255, 210, 63, 0.6); }
+main :is(.card, .steps li) { box-shadow: 0 0 34px -18px rgba(255, 232, 120, 0.8), 0 22px 44px -24px rgba(0, 30, 10, 0.6); }
+/* light that moves: gold motes rising, a glint crossing the gold buttons */
+html.fx main::after { content: ''; position: fixed; inset: 0 0 -600px; z-index: -1; pointer-events: none; background: radial-gradient(circle at 40px 80px, rgba(255, 246, 170, 0.9) 0, rgba(255, 226, 90, 0.32) 2px, transparent 6px), radial-gradient(circle at 190px 330px, rgba(255, 246, 170, 0.65) 0, rgba(255, 226, 90, 0.23) 3px, transparent 9px), radial-gradient(circle at 320px 140px, rgba(255, 246, 170, 0.8) 0, rgba(255, 226, 90, 0.28) 1.5px, transparent 4.5px), radial-gradient(circle at 110px 490px, rgba(255, 246, 170, 0.55) 0, rgba(255, 226, 90, 0.19) 2px, transparent 6px), radial-gradient(circle at 360px 440px, rgba(255, 246, 170, 0.4) 0, rgba(255, 226, 90, 0.14) 4px, transparent 12px), radial-gradient(circle at 250px 560px, rgba(255, 246, 170, 0.7) 0, rgba(255, 226, 90, 0.24) 1.5px, transparent 4.5px); background-size: 400px 600px; animation: motes 26s linear infinite; }
+@keyframes motes { to { transform: translateY(-600px); } }
+html.fx main .button.google:not(:disabled) { position: relative; overflow: hidden; }
+html.fx main .button.google:not(:disabled)::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 45%; pointer-events: none; background: linear-gradient(100deg, transparent, rgba(255, 210, 63, 0.45), transparent); transform: translateX(-120%); animation: google-glint 3.6s ease-in-out infinite; }
+@keyframes google-glint { 0% { transform: translateX(-120%); } 45%, 100% { transform: translateX(260%); } }
+html.fx main .story .story-foot .button.primary:not(:disabled) { background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.85) 50%, transparent 60%) 150% 0 / 260% 100% no-repeat, linear-gradient(180deg, #ffe680, #ffcb2b 55%, #f0ab0a); animation: sheen 3.6s ease-in-out infinite; }
+@keyframes sheen { 45%, 100% { background-position: -60% 0, 0 0; } }
+@media (max-width: 420px) { main .button.google.big { gap: 8px; padding-inline: 8px; font-size: 16px; } }
