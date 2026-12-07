@@ -1195,10 +1195,8 @@ a, button, summary, label, select, input, .button, .upload span { touch-action: 
    The background of the school's homecoming poster (bg.svg), in both modes: white lettering on green, white or deep green cards */
 body, :root[data-theme='dark'] body, :root[data-theme='dark']:has([data-page='']:not([hidden]) .story:not([hidden])) body { background: #06641f; }
 main { --bg: #0a6b2e; --soft: rgba(255, 255, 255, 0.12); --card: rgba(255, 255, 255, 0.12); --line: rgba(255, 255, 255, 0.28); --field: #cfe6d3; --text: #fff; --text-2: #eaf8e8; --muted: #d3efd3; --black: #03481c; --yellow: #ffd23f; --yellow-hover: #ffde6b; --yellow-deep: #d99a00; --yellow-soft: rgba(255, 210, 63, 0.2); color: var(--text); }
-main::before { content: ''; position: fixed; inset: -4%; z-index: -1; pointer-events: none; background: url(bg.svg?v=24c53fc5) center / 100% 100% no-repeat; }
+main::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url(bg.svg?v=5a2d53fa) center / 100% 100% no-repeat; }
 :root[data-theme='dark'] main::before { filter: brightness(0.72) saturate(1.05); }
-html.fx main::before { animation: wash 16s ease-in-out infinite alternate; }
-@keyframes wash { to { transform: scale(1.06); } }
 /* cards are white paper in light mode, with their own dark lettering */
 :root:not([data-theme='dark']) main :is(.card, .steps li, .finder .login, .finder .no-access, #results figure, dialog) { --bg: #fff; --soft: #eef4e9; --card: #fff; --line: #dfe9da; --field: #9db8a4; --text: #10291a; --text-2: #3f5648; --muted: #66796d; --yellow-soft: #fff4cf; color: var(--text); background: #fff; }
 :root:not([data-theme='dark']) main .button:not(.primary, .dark, .ghost, :disabled) { background: #fff; color: #10291a; }
@@ -1244,3 +1242,12 @@ html.fx main .story .story-foot .button.primary:not(:disabled) { background: lin
 :root[data-theme='dark'] main .finder :is(#login, #no-access) { background: transparent; border-color: transparent; box-shadow: none; }
 :root[data-theme='dark'] main .finder.finder .button.google:not(:disabled) { background: linear-gradient(180deg, #fffdf2, #ffeeb0); border-color: #ffcb2b; color: #10291a; box-shadow: 0 3px 0 #d99a00, 0 10px 24px -12px rgba(255, 210, 63, 0.6); }
 :root[data-theme='dark'] main .finder.finder { background: radial-gradient(130% 75% at 50% 0%, rgba(18, 110, 55, 0.94), rgba(4, 72, 33, 0.94) 45%, rgba(2, 46, 21, 0.95)) padding-box, linear-gradient(160deg, rgba(255, 250, 205, 0.8), rgba(255, 205, 55, 0.6) 22%, rgba(130, 220, 110, 0.25) 55%, rgba(255, 214, 80, 0.65)) border-box; }
+/* lettering that reads: darker greys on white cards, heavier and a touch larger small print, a shadow behind white text on green */
+:root:not([data-theme='dark']) main :is(.card, .steps li, .finder .login, .finder .no-access, #results figure, dialog) { --text-2: #1f3427; --muted: #33493c; }
+main { text-shadow: 0 1px 4px rgba(0, 30, 10, 0.55); }
+:root:not([data-theme='dark']) main :is(.card, .steps li, .finder .login, .finder .no-access, #results figure, dialog), main :is(.button, input, select, textarea) { text-shadow: none; }
+main .login .note { font-size: 16px; font-weight: 500; line-height: 1.75; }
+main .login .safe-login { font-size: 15px; font-weight: 500; line-height: 1.7; }
+:root main .finder .fresh { font-size: 15px; font-weight: 500; color: #fff; }
+main .story-foot p { color: #fff; font-size: 15px; font-weight: 500; }
+@media (max-width: 700px) { main .story-foot p:last-child { font-size: 13px; } }
