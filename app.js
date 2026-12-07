@@ -938,13 +938,17 @@ async function loadOverview() {
   const shown = library.filter((p) => !p.hidden);
   const newest = shown.reduce((max, p) => (p.indexed_at > max ? p.indexed_at : max), '');
   $('kpis').replaceChildren(...(!libraryOk ? [] : [
-    ['รูปที่ค้นได้', shown.length],
-    ['ใบหน้าทั้งหมด', shown.reduce((sum, p) => sum + p.faces, 0)],
-    ['รูปที่ไม่พบใบหน้า', shown.filter((p) => !p.faces).length],
-    ['รูปที่ซ่อนไว้', library.length - shown.length],
-    ['คำขอลบรอดู', waitingRequests],
-    ['เพิ่มรูปล่าสุด', date(newest)],
-  ]).map(([label, value]) => el('div', { className: label === 'คำขอลบรอดู' && value ? 'alert' : '' }, el('dt', { textContent: label }), el('dd', { textContent: value.toLocaleString('th-TH') }))));
+    ['รูปที่ค้นได้', shown.length, 'i-photo'],
+    ['ใบหน้าทั้งหมด', shown.reduce((sum, p) => sum + p.faces, 0), 'i-face'],
+    ['รูปที่ไม่พบใบหน้า', shown.filter((p) => !p.faces).length, 'i-help'],
+    ['รูปที่ซ่อนไว้', library.length - shown.length, 'i-eye-off'],
+    ['คำขอลบรอดู', waitingRequests, 'i-trash'],
+    ['เพิ่มรูปล่าสุด', date(newest), 'i-calendar'],
+  ]).map(([label, value, icon]) => {
+    const name = el('dt', { textContent: label });
+    name.insertAdjacentHTML('afterbegin', `<svg aria-hidden="true"><use href="#${icon}"/></svg>`);
+    return el('div', { className: label === 'คำขอลบรอดู' && value ? 'alert' : '' }, name, el('dd', { textContent: value.toLocaleString('th-TH') }));
+  }));
 
   // where the searchable photos came from, and the biggest albums and posts
   const groups = groupCounts(shown);
