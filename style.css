@@ -1192,50 +1192,38 @@ a, button, summary, label, select, input, .button, .upload span { touch-action: 
 :root[data-theme='dark'] #drive-folder[aria-invalid='true'] + .drive-link { color: var(--bad); }
 
 /* school colours, green and yellow, for the middle of the page only; the masthead, phone tab bar and footer keep their black.
-   Royal night: the crest's forest green, green and gold aurora, stars, gold-edged glass. Only transform, opacity and one border angle move */
-body { background: #f2f8ee; }
-main { --soft: #e6f3e6; --line: #c9e0c9; --text: #14301d; --text-2: #2c4d3c; --muted: #52705f; --black: #1f502d; --yellow: #f0c75e; --yellow-hover: #f6d684; --yellow-deep: #b28c2e; --yellow-soft: #fff3cc; color: var(--text); }
-main::before { content: ''; position: fixed; inset: -20%; z-index: -1; pointer-events: none; background:
-  radial-gradient(38% 34% at 18% 28%, rgba(60, 140, 80, 0.24), transparent 70%),
-  radial-gradient(34% 30% at 84% 22%, rgba(240, 199, 94, 0.28), transparent 70%),
-  radial-gradient(46% 36% at 62% 84%, rgba(110, 170, 80, 0.18), transparent 70%); }
-html.fx main::before { animation: aurora 16s ease-in-out infinite alternate; }
-@keyframes aurora { to { transform: translate3d(7%, -5%, 0) rotate(8deg) scale(1.12); } }
-:root[data-theme='dark'] body, :root[data-theme='dark']:has([data-page='']:not([hidden]) .story:not([hidden])) body { background: #0b1b11; }
-:root[data-theme='dark'] main { --bg: #0b1b11; --soft: #132f1d; --card: #132f1d; --line: #2d5a3b; --field: #538a63; --text: #f4faf2; --text-2: #d2e8d6; --muted: #9fc4ac; --black: #0e2617; --yellow-soft: #33300f; }
-:root[data-theme='dark'] main::before { background:
-  radial-gradient(40% 32% at 16% 26%, rgba(60, 145, 82, 0.34), transparent 70%),
-  radial-gradient(30% 28% at 86% 20%, rgba(240, 199, 94, 0.2), transparent 70%),
-  radial-gradient(52% 34% at 60% 86%, rgba(70, 140, 70, 0.22), transparent 70%); }
-:root[data-theme='dark'] main::after { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background:
-  radial-gradient(1.5px 1.5px at 20px 30px, #fbe7ae, transparent) 0 0 / 190px 170px,
-  radial-gradient(1px 1px at 90px 120px, #fff, transparent) 0 0 / 230px 210px,
-  radial-gradient(1px 1px at 160px 60px, #d5ecd9, transparent) 0 0 / 280px 260px; }
-:root[data-theme='dark'] main :is(.card, .steps li) { background: linear-gradient(155deg, rgba(31, 80, 45, 0.7), rgba(14, 38, 23, 0.88)); border-color: rgba(240, 199, 94, 0.32); box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 233, 163, 0.14); }
-:root[data-theme='dark'] main .button:not(.primary, .dark, .ghost, :disabled) { background: #1f502d; }
-/* gold lettering for the big headings */
-main :is(.finder h1, #maker-title), :root[data-theme='dark'] main :is(.big-title, #school-title) { background: linear-gradient(175deg, #fffbe6 8%, #f0c75e 52%, #c79d3c 92%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 18px rgba(240, 199, 94, 0.22)); }
-/* the search card and the dark panels: deep emerald with a gold edge and glow */
-:root main .finder.finder, main .assure article, :root main .maker.maker { border: 2px solid transparent; background: radial-gradient(120% 70% at 50% 0%, #2c6b3f, #1f502d 55%, #11301c) padding-box, linear-gradient(160deg, #fbe7ae, #a9822a 30%, #3f7a50 60%, #f0c75e) border-box; box-shadow: 0 0 46px -8px rgba(240, 199, 94, 0.26), 0 30px 60px -30px rgba(0, 40, 20, 0.7); }
-@property --turn { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-@keyframes turn { to { --turn: 360deg; } }
-/* shortcut: the turning edge repaints the card, so it stops once results are showing */
-html.fx main .finder.finder:not(:has(#results:not([hidden]))) { background: radial-gradient(120% 70% at 50% 0%, #2c6b3f, #1f502d 55%, #11301c) padding-box, conic-gradient(from var(--turn), #f0c75e, #3f7a50 22%, #1f502d 38%, #fbe7ae 52%, #3f7a50 72%, #1f502d 86%, #f0c75e) border-box; animation: turn 11s linear infinite; }
-.story, .story:not([hidden]) ~ .stats { background: radial-gradient(90% 60% at 50% 30%, #1f502d, #0b1b11 75%); }
-:root[data-theme='dark'] :is(.story, .story:not([hidden]) ~ .stats) { background: transparent; }
-.story-foot { background: linear-gradient(transparent, rgba(11, 27, 17, 0.9) 70%); }
-.story-end { background: radial-gradient(closest-side, rgba(11, 27, 17, 0.94), rgba(11, 27, 17, 0.6) 55%, transparent); }
-:root[data-theme='dark'] main :is(.finder .login, .finder .no-access, .finder #results figure) { background: #0f2919; }
-.story-end h2 { color: #f0c75e; }
+   The background of the school's homecoming poster (bg.svg), in both modes: white lettering on green, white or deep green cards */
+body, :root[data-theme='dark'] body, :root[data-theme='dark']:has([data-page='']:not([hidden]) .story:not([hidden])) body { background: #06641f; }
+main { --bg: #0a6b2e; --soft: rgba(255, 255, 255, 0.12); --card: rgba(255, 255, 255, 0.12); --line: rgba(255, 255, 255, 0.28); --field: #cfe6d3; --text: #fff; --text-2: #eaf8e8; --muted: #d3efd3; --black: #03481c; --yellow: #ffd23f; --yellow-hover: #ffde6b; --yellow-deep: #d99a00; --yellow-soft: rgba(255, 210, 63, 0.2); color: var(--text); }
+main::before { content: ''; position: fixed; inset: -4%; z-index: -1; pointer-events: none; background: url(bg.svg) center / 100% 100% no-repeat; }
+:root[data-theme='dark'] main::before { filter: brightness(0.72) saturate(1.05); }
+html.fx main::before { animation: wash 16s ease-in-out infinite alternate; }
+@keyframes wash { to { transform: scale(1.06); } }
+/* cards are white paper in light mode, with their own dark lettering */
+:root:not([data-theme='dark']) main :is(.card, .steps li, .finder .login, .finder .no-access, #results figure, dialog) { --bg: #fff; --soft: #eef4e9; --card: #fff; --line: #dfe9da; --field: #9db8a4; --text: #10291a; --text-2: #3f5648; --muted: #66796d; --yellow-soft: #fff4cf; color: var(--text); background: #fff; }
+:root:not([data-theme='dark']) main .button:not(.primary, .dark, .ghost, :disabled) { background: #fff; color: #10291a; }
+:root[data-theme='dark'] main :is(.card, .steps li, dialog) { --bg: #07361a; --soft: #0d4a24; --card: #07361a; --line: #2b7443; --text: #fff; color: var(--text); background: rgba(4, 52, 24, 0.9); }
+main :is(.card, .steps li) { border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 22px 44px -24px rgba(0, 30, 10, 0.6); }
+:root main .finder.finder, main .assure article, :root main .maker.maker { border: 2px solid rgba(255, 255, 255, 0.35); border-radius: 28px; background: rgba(2, 66, 28, 0.82); box-shadow: 0 30px 56px -28px rgba(0, 30, 10, 0.75); }
+:root[data-theme='dark'] main :is(.finder .login, .finder .no-access, .finder #results figure) { background: #04290f; }
+/* the poster's gold date bar, for the main buttons */
+main .button.primary:not(:disabled) { border: 2px solid #fff6c4; border-radius: 99px; background: linear-gradient(180deg, #ffe680, #ffcb2b 55%, #f0ab0a); color: #0b3a1c; box-shadow: 0 10px 22px -10px rgba(0, 30, 10, 0.7); }
+:root[data-theme='dark'] main .button.google:not(:disabled), :root main .finder .button.google:not(:disabled) { background: #fff; border-color: #ffd23f; color: #10291a; box-shadow: 0 3px 0 #ffd23f; }
+/* white headings with a gold brush stroke under them */
+main :is(.finder h1, .school h2, #maker-title) { color: #fff; text-shadow: 0 3px 14px rgba(0, 40, 12, 0.5); }
+main :is(.finder h1, #school-title, #maker-title)::after { content: ''; display: block; width: min(230px, 62%); height: 7px; margin: 5px auto 0; border-radius: 50%; background: linear-gradient(90deg, transparent, #ffe27a 22%, #eaa912 72%, transparent); rotate: -2deg; }
+:root main .finder .fresh { color: #eafbe8; }
+/* the story and the numbers sit on the same green */
+.story, .story:not([hidden]) ~ .stats { background: transparent; }
+.story-foot { background: linear-gradient(transparent, rgba(2, 60, 24, 0.85) 70%); }
+.story-end { background: radial-gradient(closest-side, rgba(2, 55, 23, 0.94), rgba(2, 55, 23, 0.6) 55%, transparent); }
+.story-end h2 { color: #ffd23f; }
 .story-end h2::first-line { color: #fff; }
-/* the school crest on its white disc, framed like a medal */
-main .login-logo, .emblem img, .boot-mark img { border-radius: 50%; box-shadow: 0 0 0 3px #f0c75e, 0 0 0 8px rgba(240, 199, 94, 0.2), 0 12px 34px -8px rgba(0, 0, 0, 0.55); }
-main .login-logo { width: 128px; height: 128px; margin: 8px 0 10px; }
-.emblem img { padding: 0; }
-.emblem::after { border: 2px dashed #f0c75e; inset: -20px; }
-.mark.logo { width: 48px; height: 48px; }
-/* no stripe between the story and the numbers; in light mode the numbers sit on the page itself */
 .story + .show[hidden] + .stats { margin-top: 0; }
-:root:not([data-theme='dark']) .story:not([hidden]) ~ .stats { background: transparent; }
-:root:not([data-theme='dark']) .story:not([hidden]) ~ .stats dt { color: var(--text); }
-:root:not([data-theme='dark']) .story:not([hidden]) ~ .stats dd { background-image: linear-gradient(180deg, #3f7a50 15%, #1f502d 60%, #123520 90%); filter: none; }
+/* the school crest */
+.indra { margin: 8px auto 4px; width: 160px; }
+.indra img { width: 100%; height: auto; filter: drop-shadow(0 10px 20px rgba(0, 35, 10, 0.45)); }
+main .login-logo { width: 140px; height: 140px; margin: 4px 0 8px; filter: drop-shadow(0 6px 14px rgba(0, 40, 12, 0.3)); }
+.emblem img { padding: 0; }
+.emblem::after { border: 2px dashed var(--yellow-deep); inset: -20px; }
+.mark.logo { width: 50px; height: 50px; }

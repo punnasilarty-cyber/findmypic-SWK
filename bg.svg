@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="none">
+<defs>
+  <linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#04501f"/><stop offset=".42" stop-color="#0b8536"/><stop offset=".7" stop-color="#087230"/><stop offset="1" stop-color="#03461b"/></linearGradient>
+  <radialGradient id="light" cx=".5" cy=".42" r=".55"><stop stop-color="#3fbf55" stop-opacity=".55"/><stop offset="1" stop-color="#3fbf55" stop-opacity="0"/></radialGradient>
+  <linearGradient id="lime" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d8f45a" stop-opacity=".95"/><stop offset=".45" stop-color="#6fc52e" stop-opacity=".75"/><stop offset="1" stop-color="#1c8a34" stop-opacity="0"/></linearGradient>
+  <linearGradient id="deep" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#023312" stop-opacity=".9"/><stop offset="1" stop-color="#023312" stop-opacity="0"/></linearGradient>
+  <linearGradient id="white" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#f6ffd0"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ffd23f" stop-opacity="0"/><stop offset=".35" stop-color="#ffe27a"/><stop offset=".75" stop-color="#e8a814"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></linearGradient>
+  <filter id="soft" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<rect width="1600" height="1000" fill="url(#base)"/>
+<rect width="1600" height="1000" fill="url(#light)"/>
+<!-- the wide folds -->
+<path fill="url(#deep)" d="M0 330C260 300 420 120 500 0H0Z"/>
+<path fill="url(#lime)" d="M0 420C150 330 250 190 285 0H190C170 150 100 250 0 305Z"/>
+<path fill="url(#lime)" opacity=".55" d="M0 520C220 400 360 230 410 0H350C310 200 190 340 0 440Z"/>
+<path fill="url(#lime)" transform="rotate(180 800 500)" d="M0 440C210 360 330 200 370 0H250C225 160 130 270 0 320Z"/>
+<path fill="url(#lime)" opacity=".5" transform="rotate(180 800 500)" d="M0 560C300 430 450 240 500 0H430C380 220 240 380 0 480Z"/>
+<path fill="url(#deep)" transform="rotate(180 800 500)" d="M0 700C380 600 560 300 620 0H540C480 280 320 520 0 620Z" opacity=".7"/>
+<!-- bright edges -->
+<g fill="none" stroke="url(#white)" stroke-linecap="round">
+  <path stroke-width="10" filter="url(#soft)" d="M-40 450C190 340 300 190 335-20"/>
+  <path stroke-width="2.5" d="M-40 450C190 340 300 190 335-20"/>
+  <path stroke-width="10" filter="url(#soft)" d="M1640 520C1420 620 1290 800 1255 1020"/>
+  <path stroke-width="2.5" d="M1640 520C1420 620 1290 800 1255 1020"/>
+</g>
+<!-- gold strokes -->
+<g fill="none" stroke="url(#gold)" stroke-linecap="round">
+  <path stroke-width="7" d="M-60 930C300 1000 760 900 1100 920S1500 860 1680 760"/>
+  <path stroke-width="2" d="M-60 965C340 1030 800 925 1140 945S1520 900 1680 810"/>
+  <path stroke-width="3" d="M1080-30C1190 90 1380 130 1660 90"/>
+</g>
+</svg>
