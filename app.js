@@ -512,7 +512,7 @@ $('memories-close').onclick = () => $('memories').close();
 $('memories').onclick = (e) => {
   if (e.target === $('memories')) $('memories').close();
 };
-// a 1080 × 1350 card in the school's green and yellow, made on this device
+// a 1080 × 1350 card in the site's black and yellow, made on this device
 $('memories-save').onclick = async () => {
   const w = memory;
   if (!w) return;
@@ -520,8 +520,8 @@ $('memories-save').onclick = async () => {
   const c = el('canvas', { width: 1080, height: 1350 });
   const g = c.getContext('2d');
   const sky = g.createLinearGradient(0, 0, 1080, 1350);
-  sky.addColorStop(0, '#06261a');
-  sky.addColorStop(1, '#2a2f0a');
+  sky.addColorStop(0, '#15131c');
+  sky.addColorStop(1, '#2a2410');
   g.fillStyle = sky;
   g.fillRect(0, 0, 1080, 1350);
   for (let i = 0; i < 140; i++) {
@@ -553,7 +553,7 @@ $('memories-save').onclick = async () => {
     g.beginPath();
     g.roundRect(120, y - 70, 840, 100, 24);
     g.fill();
-    g.fillStyle = '#bbd0c1';
+    g.fillStyle = '#c9c9ce';
     g.font = font(32, 400);
     g.fillText(k, 160, y - 10);
     g.fillStyle = '#ffffff';
@@ -566,7 +566,7 @@ $('memories-save').onclick = async () => {
   g.fillStyle = '#f7c600';
   g.font = font(30, 400);
   g.fillText(w.first ? `${thaiDay(w.first)} – ${thaiDay(w.last)}` : SCHOOL_NAME, 540, 1200);
-  g.fillStyle = '#819487';
+  g.fillStyle = '#8f8d96';
   g.font = font(26, 400);
   g.fillText(SCHOOL_NAME, 540, 1260);
   c.toBlob((blob) => {
