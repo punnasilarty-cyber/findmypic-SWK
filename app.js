@@ -918,7 +918,16 @@ $('load-retry').onclick = async () => {
 $('search-days').onchange = () => loadOverview().catch((error) => ($('loaded-at').textContent = error.message));
 $('reload').onclick = () => loadAdmin().catch((error) => ($('loaded-at').textContent = error.message));
 
-for (const tab of $('tabs').children) tab.onclick = () => showTab(tab.dataset.tab);
+for (const tab of $('tabs').children) tab.onclick = () => {
+  showTab(tab.dataset.tab);
+  // the tabs stay on screen while scrolling, so a new tab has to start from its top
+  const top = $('tabs').parentElement.getBoundingClientRect().top;
+  if (top < 71) scrollBy(0, top - 83);
+};
+$('jumps').onclick = (e) => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $(e.target.dataset.jump)?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
+};
 
 // --- admin: overview ---
 let waitingRequests = 0;
@@ -935,7 +944,7 @@ async function loadOverview() {
     ['รูปที่ซ่อนไว้', library.length - shown.length],
     ['คำขอลบรอดู', waitingRequests],
     ['เพิ่มรูปล่าสุด', date(newest)],
-  ]).map(([label, value]) => el('div', {}, el('dt', { textContent: label }), el('dd', { textContent: value.toLocaleString('th-TH') }))));
+  ]).map(([label, value]) => el('div', { className: label === 'คำขอลบรอดู' && value ? 'alert' : '' }, el('dt', { textContent: label }), el('dd', { textContent: value.toLocaleString('th-TH') }))));
 
   // where the searchable photos came from, and the biggest albums and posts
   const groups = groupCounts(shown);

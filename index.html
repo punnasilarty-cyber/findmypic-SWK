@@ -20,7 +20,7 @@
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="manifest" href="manifest.webmanifest">
   <script src="theme.js"></script>
-  <link rel="stylesheet" href="style.css?v=b000e39e">
+  <link rel="stylesheet" href="style.css?v=6a14e305">
 </head>
 <body>
   <div id="boot">
@@ -410,6 +410,12 @@
           <div data-panel="add" hidden>
             <p class="safe"><span id="reader-note" role="status">กำลังโหลดตัวอ่านใบหน้า… ปุ่มดึงรูปและเลือกรูปจะกดได้เมื่อโหลดเสร็จ</span>
               <button type="button" class="button small" id="reload-reader" hidden>ลองโหลดใหม่</button></p>
+            <div class="jumps" id="jumps">ไปที่:
+              <button type="button" class="button small" data-jump="sync">เพจ Facebook</button>
+              <button type="button" class="button small" data-jump="drive">Google Drive</button>
+              <button type="button" class="button small" data-jump="upload-card">อัปโหลดเอง</button>
+              <button type="button" class="button small" data-jump="space">พื้นที่เหลือ</button>
+            </div>
             <div class="card space" id="space" data-level="wait">
               <div class="card-head">
                 <h2>พื้นที่ Supabase</h2>
@@ -532,7 +538,7 @@
                 <ul class="drive-albums" id="drive-albums" aria-label="รูปในแต่ละโฟลเดอร์" hidden></ul>
                 <p id="drive-status" role="status" aria-live="polite"></p>
               </div>
-              <div class="card">
+              <div class="card" id="upload-card">
                 <h2>อัปโหลดรูปกิจกรรม</h2>
                 <p class="note">เลือกได้หลายรูป ระบบอ่านใบหน้าในเครื่องนี้แล้วเก็บรูปย่อขึ้นคลาวด์ ระหว่างทำอย่าปิดหน้านี้</p>
                 <label for="album-name">ชื่ออัลบั้ม (ไม่บังคับ)</label>
@@ -682,6 +688,6 @@
   <script type="module" src="fx.js"></script>
   <script type="module" src="pwa.js"></script>
   <script type="module" src="story.js?v=02d8ff2c"></script>
-  <script type="module" src="app.js?v=f75f740a"></script>
+  <script type="module" src="app.js?v=61d4688b"></script>
 </body>
 </html>
