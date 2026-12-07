@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="th" class="booting">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' data: blob: https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FindMyPic SWK — หารูปกิจกรรมของฉัน</title>
+  <meta name="description" content="ค้นหารูปกิจกรรมของโรงเรียนสุรวิทยาคารด้วยใบหน้า อัปโหลดรูปหน้าครั้งเดียว ภาพใบหน้าไม่ถูกอัปโหลดออกจากเครื่อง">
+  <link rel="canonical" href="https://punnasilarty-cyber.github.io/findmypic-SWK/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:site_name" content="FindMyPic SWK">
+  <meta property="og:title" content="FindMyPic SWK — หารูปกิจกรรมของฉัน">
+  <meta property="og:description" content="ค้นหารูปกิจกรรมของโรงเรียนสุรวิทยาคารด้วยใบหน้า อัปโหลดรูปหน้าครั้งเดียว ภาพใบหน้าไม่ถูกอัปโหลดออกจากเครื่อง">
+  <meta property="og:url" content="https://punnasilarty-cyber.github.io/findmypic-SWK/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="icon" href="logo-cut.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css?v=e86c28d7">
+</head>
+<body>
+  <div id="boot">
+    <div class="boot-mark" aria-hidden="true"><img src="logo-cut.png" alt=""></div>
+    <b>FindMyPic <i class="skw">SWK</i></b>
+    <progress id="boot-bar" max="100" value="10" aria-label="กำลังโหลด"></progress>
+    <p id="boot-text" role="status">กำลังเปิดเว็บ…</p>
+    <button type="button" class="button" id="boot-skip" hidden>เข้าเว็บเลย ไม่ต้องรอ</button>
+    <button type="button" class="button primary" id="boot-reload" hidden>ลองโหลดใหม่</button>
+  </div>
+  <noscript><style>#boot { display: none; } html.booting { overflow: auto; }</style></noscript>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-crowd" viewBox="0 0 80 50"><g fill="currentColor" stroke="none"><circle cx="18" cy="22" r="8"/><path d="M4 50c0-11 6-18 14-18s14 7 14 18z"/><circle cx="62" cy="22" r="8"/><path d="M48 50c0-11 6-18 14-18s14 7 14 18z"/><circle cx="40" cy="16" r="10"/><path d="M22 50c0-14 8-22 18-22s18 8 18 22z"/></g></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5M4 15v5h16v-5"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path style="fill:var(--duo,none)" d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-face" viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="6.5" style="stroke:none;fill:var(--duo,none)"/><path d="M4 8V6a2 2 0 0 1 2-2h2M4 16v2a2 2 0 0 0 2 2h2M16 4h2a2 2 0 0 1 2 2v2M16 20h2a2 2 0 0 0 2-2v-2M9 10h.01M15 10h.01M9.5 15a3.5 3.5 0 0 0 5 0"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path style="fill:var(--duo,none)" d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle style="fill:var(--duo,none)" cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.8.7 3 2.5 3.5 5.2"/></symbol>
+  </svg>
+
+  <div id="install-bar" hidden>
+    <span id="install-text">ติดตั้งแอปไว้ที่หน้าจอ เปิดได้เร็วขึ้น</span>
+    <button type="button" class="button small" id="install-go">ติดตั้ง</button>
+    <button type="button" id="install-x" aria-label="ปิดข้อความนี้">×</button>
+  </div>
+
+  <header class="top">
+    <a class="brand" href="#/">
+      <span class="mark" aria-hidden="true"><svg><use href="#i-face"/></svg></span>
+      <span><b>FindMyPic <i class="skw">SWK</i></b><small id="school"></small></span>
+    </a>
+    <nav class="menu" aria-label="เมนูหลัก">
+      <a href="#/" data-route=""><svg aria-hidden="true"><use href="#i-home"/></svg>หน้าหลัก</a>
+      <a href="#/search" data-route="search"><svg aria-hidden="true"><use href="#i-face"/></svg>ค้นหาใบหน้า</a>
+      <a href="#/help" data-route="help"><svg aria-hidden="true"><use href="#i-help"/></svg>วิธีใช้</a>
+      <a href="#/admin" data-route="admin" data-staff hidden><svg aria-hidden="true"><use href="#i-shield"/></svg>แอดมิน</a>
+    </nav>
+    <button type="button" class="theme" id="theme" aria-label="สลับโหมดสว่าง/มืด">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <!-- หน้าหลัก -->
+    <section data-page="" aria-labelledby="home-title">
+      <!-- card story (story.js); the old hero below comes back if WebGL is missing -->
+      <div class="story" id="story" hidden>
+        <div class="story-stage">
+          <canvas aria-hidden="true"></canvas>
+          <div class="story-intro">
+            <h1><span>ค้นหารูป<br>ของคุณ</span> <span>จากทุก<br><em>(<b class="story-word">กิจกรรม</b>)</em></span></h1>
+          </div>
+          <div class="story-foot">
+            <p>อัปโหลดรูปหน้าครั้งเดียว<br>ระบบหารูปที่มีคุณให้</p>
+            <a class="button primary" href="#/search"><svg aria-hidden="true"><use href="#i-camera"/></svg>เริ่มค้นหารูป</a>
+            <p>รูปหน้าไม่ถูกอัปโหลด<br>ต้องเข้าสู่ระบบก่อนค้น · ขอลบรูปได้</p>
+          </div>
+          <div class="story-end">
+            <h2>รูปของคุณ<br>อยู่ในนี้</h2>
+          </div>
+          <small>ภาพประกอบ</small>
+        </div>
+      </div>
+      <div class="show">
+        <div class="show-in">
+          <div class="pitch">
+            <p class="org"><img src="logo-cut.png" alt="">โรงเรียนสุรวิทยาคาร</p>
+            <h1 id="home-title"><span>ค้นหารูป</span><span class="gold">ของคุณ</span><span class="sub">จากทุกกิจกรรมในคลัง</span></h1>
+            <p class="lead">อัปโหลดรูปหน้าครั้งเดียว ระบบหารูปที่มีคุณให้ ไม่ต้องเลื่อนหาทีละอัลบั้ม</p>
+            <div class="row">
+              <a class="button primary big pulse" href="#/search"><svg aria-hidden="true"><use href="#i-camera"/></svg>เริ่มค้นหารูป</a>
+              <a class="button ghost big" href="#/help">ดูวิธีใช้</a>
+            </div>
+            <ul class="proof">
+              <li><svg aria-hidden="true"><use href="#i-shield"/></svg>รูปหน้าไม่ถูกอัปโหลด</li>
+              <li><svg aria-hidden="true"><use href="#i-shield"/></svg>ต้องเข้าสู่ระบบก่อนค้น</li>
+              <li><svg aria-hidden="true"><use href="#i-shield"/></svg>ขอลบรูปได้</li>
+            </ul>
+          </div>
+          <div class="wall" aria-hidden="true">
+            <div class="tilt">
+            <div class="col up"><span class="shot t1"><svg><use href="#i-crowd"/></svg></span><span class="shot t4"><svg><use href="#i-crowd"/></svg></span><span class="shot t2"><svg><use href="#i-crowd"/></svg></span><span class="shot t5"><svg><use href="#i-crowd"/></svg></span><span class="shot t1"><svg><use href="#i-crowd"/></svg></span><span class="shot t4"><svg><use href="#i-crowd"/></svg></span><span class="shot t2"><svg><use href="#i-crowd"/></svg></span><span class="shot t5"><svg><use href="#i-crowd"/></svg></span></div>
+            <div class="col down"><span class="shot t5"><svg><use href="#i-crowd"/></svg></span><span class="shot t3 you"><svg><use href="#i-crowd"/></svg></span><span class="shot t1"><svg><use href="#i-crowd"/></svg></span><span class="shot t4"><svg><use href="#i-crowd"/></svg></span><span class="shot t5"><svg><use href="#i-crowd"/></svg></span><span class="shot t3 you"><svg><use href="#i-crowd"/></svg></span><span class="shot t1"><svg><use href="#i-crowd"/></svg></span><span class="shot t4"><svg><use href="#i-crowd"/></svg></span></div>
+            <div class="col up slow"><span class="shot t2"><svg><use href="#i-crowd"/></svg></span><span class="shot t5"><svg><use href="#i-crowd"/></svg></span><span class="shot t4"><svg><use href="#i-crowd"/></svg></span><span class="shot t1"><svg><use href="#i-crowd"/></svg></span><span class="shot t2"><svg><use href="#i-crowd"/></svg></span><span class="shot t5"><svg><use href="#i-crowd"/></svg></span><span class="shot t4"><svg><use href="#i-crowd"/></svg></span><span class="shot t1"><svg><use href="#i-crowd"/></svg></span></div>
+            </div>
+            <span class="beam"></span>
+            <span class="tag">ภาพประกอบ</span>
+          </div>
+        </div>
+        <div class="ribbon" aria-hidden="true"><div><span>เลือกรูปเดียว</span><span>เจอรูปกิจกรรมของคุณ</span><span>ภาพใบหน้าไม่ออกจากเครื่อง</span><span>โรงเรียนสุรวิทยาคาร</span><span>เลือกรูปเดียว</span><span>เจอรูปกิจกรรมของคุณ</span><span>ภาพใบหน้าไม่ออกจากเครื่อง</span><span>โรงเรียนสุรวิทยาคาร</span></div></div>
+      </div>
+
+      <dl class="stats" aria-live="polite" data-reveal>
+        <div><dt>รูปกิจกรรมในคลัง</dt><dd id="stat-photos">–</dd></div>
+        <div><dt>ใบหน้าที่ค้นหาได้</dt><dd id="stat-faces">–</dd></div>
+        <div><dt>โพสต์ล่าสุดในคลัง</dt><dd id="stat-updated">–</dd></div>
+      </dl>
+      <p class="substats">คนใช้เว็บ <span id="stat-users">–</span> · ครั้งที่เข้าชม <span id="stat-visits">–</span></p>
+      <p class="users" id="users-line" role="status" hidden></p>
+      <aside class="cheer" data-reveal>
+        <span class="cheer-heart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.200-8-11.200A4.600 4.600 0 0 1 12 7a4.600 4.600 0 0 1 8 2.800C20 15.800 12 21 12 21z"/></svg></span>
+        <div>
+          <h2>ช่วยให้รูปของเรายังอยู่</h2>
+          <p>คลังมีกว่า 9,000 รูป และพื้นที่เก็บแบบฟรีใกล้เต็มแล้ว · สนับสนุนตามสมัครใจ ไม่จ่ายก็ใช้ได้ครบ</p>
+          <p class="cheer-ways"><span><svg class="pay-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7V5a1 1 0 0 0-1.3-1L4.5 7.2"/><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M21 11h-4a2.5 2.5 0 0 0 0 5h4"/></svg>TrueMoney Wallet</span><span><svg class="pay-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5z"/><path d="M6 12v5M10 12v5M14 12v5M18 12v5M3 20h18"/></svg>พร้อมเพย์</span></p>
+        </div>
+        <a class="button big" href="#/support">สนับสนุนเลย →</a>
+      </aside>
+      <section class="maker" aria-labelledby="maker-title" data-reveal>
+        <p class="maker-role">ผู้สร้างเว็บไซต์</p>
+        <h2 id="maker-title">นายปุณณศิลป์ นามวัฒน์</h2>
+        <p class="maker-en">Punnasin Namwat</p>
+        <p class="maker-alumni">นักเรียนโรงเรียนสุรวิทยาคาร</p>
+        <p>ผู้ออกแบบและพัฒนา FindMyPic เว็บหารูปกิจกรรมของโรงเรียน</p>
+      </section>
+    </section>
+
+    <!-- วิธีใช้ ข้อมูลของคุณ และคำถามที่พบบ่อย -->
+    <section data-page="help" aria-labelledby="how" hidden>
+      <h2 class="big-title" id="how" data-reveal>ใช้งาน <em>3 ขั้นตอน</em></h2>
+      <ol class="steps">
+        <li data-reveal><b>เลือกรูปหน้าของคุณ</b><span>รูปที่เห็นหน้าชัด คนเดียว จากมือถือหรือคอมพิวเตอร์</span></li>
+        <li data-reveal><b>ระบบค้นให้เอง</b><span>ติ๊กยินยอมแล้วเลือกรูป ระบบค้นทันที</span></li>
+        <li data-reveal><b>ดูรูปของคุณ</b><span>มีวงกลมบอกว่าคุณอยู่ตรงไหน กดรูปเพื่อเปิดดูต้นฉบับ</span></li>
+      </ol>
+      
+
+      <h2 class="big-title" data-reveal>ข้อมูลของคุณ <em>ถูกดูแลอย่างไร</em></h2>
+      <div class="assure">
+        <article data-reveal><svg aria-hidden="true"><use href="#i-shield"/></svg><b>ภาพใบหน้าไม่ออกจากเครื่อง</b><span>อ่านใบหน้าในเบราว์เซอร์ของคุณ</span></article>
+        <article data-reveal><svg aria-hidden="true"><use href="#i-face"/></svg><b>ส่งไปเฉพาะตัวเลข 512 ค่า</b><span>ใช้ค้นหาแล้วไม่ถูกบันทึก</span></article>
+        <article data-reveal><svg aria-hidden="true"><use href="#i-users"/></svg><b>ขอลบรูปได้</b><span>แอดมินเป็นผู้ตรวจคำขอ <a href="privacy.html">อ่านนโยบาย</a></span></article>
+      </div>
+
+      <h2 data-reveal>คำถามที่พบบ่อย</h2>
+      <div class="faq" data-reveal>
+        <details>
+          <summary>รูปใบหน้าของฉันถูกเก็บไว้ไหม</summary>
+          <p>ไม่ รูปที่เลือกถูกอ่านในเครื่องของคุณ ระบบส่งเฉพาะตัวเลขลักษณะใบหน้าไปค้น และไม่บันทึกตัวเลขนั้น</p>
+        </details>
+        <details>
+          <summary>รูปในคลังมาจากไหน</summary>
+          <p>จากเพจ Facebook ของโรงเรียน และรูปกิจกรรมที่แอดมินอัปโหลด ระบบเก็บเป็นรูปย่อพร้อมตัวเลขลักษณะใบหน้าของคนในรูป</p>
+        </details>
+        <details>
+          <summary>ไม่อยากให้รูปของฉันอยู่ในระบบ ทำอย่างไร</summary>
+          <p>เปิดรูปในผลค้นหาแล้วกด "แจ้งลบรูปนี้" หรือติดต่อแอดมินเพจโรงเรียน แอดมินจะตรวจคำขอ</p>
+        </details>
+        <details>
+          <summary>ค้นแล้วไม่เจอรูป</summary>
+          <p>ลองในที่สว่าง มองตรง ไม่มีของบังหน้า และเปิดดูหัวข้อ "อาจจะใช่" รูปที่หน้าเล็ก มืด หรือหันข้างมากอาจค้นไม่เจอ</p>
+        </details>
+        <details>
+          <summary>ใครจัดการคลังรูปได้</summary>
+          <p>เฉพาะแอดมินที่ได้รับสิทธิ์เท่านั้น บุคคลทั่วไปเพิ่มหรือลบรูปไม่ได้</p>
+        </details>
+      </div>
+
+      <div class="finale" data-reveal>
+        <div class="emblem" aria-hidden="true"><img src="logo-cut.png" alt=""></div>
+        <h2>รูปของคุณรออยู่</h2>
+        <a class="button dark big" href="#/search">เริ่มค้นหาเลย</a>
+      </div>
+    </section>
+
+    <!-- ค้นหาใบหน้า -->
+    <section data-page="search" aria-labelledby="find-title" hidden>
+      <div class="finder">
+        <h1 id="find-title">ค้นหารูปของคุณ</h1>
+        <p class="fresh" id="fresh" hidden></p>
+        <div class="inapp" id="inapp" role="alert" hidden>
+          <b>เปิดอยู่ในแอป <span id="inapp-name"></span></b>
+          <p>แอปนี้ไม่ยอมให้เข้าสู่ระบบด้วย Google กดปุ่มด้านล่างเพื่อเปิดในเบราว์เซอร์ หรือกด ⋯ มุมขวาบน แล้วเลือก "เปิดในเบราว์เซอร์"</p>
+          <div class="row">
+            <a class="button primary small" id="inapp-open" href="#">เปิดในเบราว์เซอร์</a>
+            <button type="button" class="button small" id="inapp-copy">คัดลอกลิงก์</button>
+          </div>
+        </div>
+        <div data-login-slot="search"></div>
+        <div class="card no-access" id="no-access" hidden>
+          <h2>บัญชีนี้ยังค้นรูปไม่ได้</h2>
+          <p>ระบบเปิดให้ค้นเฉพาะบัญชีของโรงเรียน <b id="na-email"></b> ยังไม่อยู่ในรายชื่อ ออกจากระบบแล้วเข้าด้วยอีเมลโรงเรียน หรือแจ้งครูที่ดูแลระบบ</p>
+          <button type="button" class="button primary" id="na-logout">ออกจากระบบ</button>
+        </div>
+        <div id="finder-body" hidden>
+          <div class="me-bar">
+            <span class="avatar" id="me-avatar" aria-hidden="true"></span>
+            <span class="me-name"><b id="me-email"></b><small id="me-rank" hidden></small></span>
+            <button type="button" class="button small" id="me-logout">ออกจากระบบ</button>
+          </div>
+          <label class="agree">
+            <input type="checkbox" id="consent">
+            <span>ยินยอมให้อ่านใบหน้าเพื่อค้นรูปของฉันเท่านั้น · อ่านในเครื่อง ไม่อัปโหลด · ถอนได้ทุกเมื่อ <a class="nowrap" href="privacy.html">รายละเอียด</a></span>
+          </label>
+          <label class="drop" id="drop">
+            <input type="file" id="selfie" accept="image/*" multiple disabled>
+            <img id="shot" alt="รูปที่คุณเลือก" hidden>
+            <span class="drop-text"><b>เลือกรูปหน้าของคุณ 1–5 รูป</b><small>ลากมาวางได้ · ต่างมุม ต่างแสง ช่วยให้เจอมากขึ้น</small></span>
+          </label>
+          <div class="noface" id="noface" role="alert" hidden>
+            <b id="noface-text"></b>
+            <button type="button" class="button small" id="noface-retry">ลองรูปใหม่</button>
+          </div>
+          <ul class="shots" id="shots" aria-label="รูปที่ใช้ค้น" hidden></ul>
+          <div class="sources">
+            <button type="button" class="button primary" id="cam-open" disabled><svg aria-hidden="true"><use href="#i-camera"/></svg>ถ่ายรูป</button>
+            <button type="button" class="button" id="upload-open" disabled><svg aria-hidden="true"><use href="#i-upload"/></svg>เลือกรูป</button>
+          </div>
+          <!-- for browsers with no live camera: the phone's own camera app -->
+          <input type="file" id="selfie-camera" accept="image/*" capture="user" hidden>
+          <dialog class="cam" id="cam" aria-label="ถ่ายรูปหน้าของคุณ">
+            <video id="cam-video" autoplay muted playsinline></video>
+            <p>มองกล้องตรง ๆ ในที่สว่าง ให้อยู่ในภาพคนเดียว</p>
+            <div>
+              <button type="button" class="button primary" id="cam-shoot">กดถ่าย</button>
+              <button type="button" class="button" id="cam-close">ยกเลิก</button>
+            </div>
+          </dialog>
+        <details class="selfie-tips" id="selfie-tips" open>
+          <summary>รูปแบบไหนค้นได้ดี</summary>
+          <ul>
+            <li class="good"><svg viewBox="0 0 64 64" aria-hidden="true" class="front"><circle cx="32" cy="30" r="17"/><path d="M25 27h.1M39 27h.1M26 37q6 5 12 0"/><path d="M10 62c2-10 11-14 22-14s20 4 22 14"/></svg><span><b>✓</b> หน้าตรง สว่าง</span></li>
+            <li class="poor"><svg viewBox="0 0 64 64" aria-hidden="true" class="dim"><rect x="2" y="2" width="60" height="60" rx="8" class="shade"/><circle cx="32" cy="30" r="17"/><path d="M25 27h.1M39 27h.1M26 37q6 5 12 0"/><path d="M10 62c2-10 11-14 22-14s20 4 22 14"/></svg><span><b>✕</b> มืดเกินไป</span></li>
+            <li class="poor"><svg viewBox="0 0 64 64" aria-hidden="true" class="side"><path d="M36 13c-11 0-18 8-18 17l-5 8h6c0 6 3 9 9 9h4M36 13c8 0 14 7 14 17s-6 17-14 17M25 27h.1"/><path d="M10 62c2-10 11-14 22-14s20 4 22 14"/></svg><span><b>✕</b> หันข้าง</span></li>
+            <li class="poor"><svg viewBox="0 0 64 64" aria-hidden="true" class="mask"><circle cx="32" cy="30" r="17"/><path d="M25 25h.1M39 25h.1"/><rect x="20" y="32" width="24" height="13" rx="5" class="shade"/><path d="M20 35l-5-4M44 35l5-4"/><path d="M10 62c2-10 11-14 22-14s20 4 22 14"/></svg><span><b>✕</b> มีของบังหน้า</span></li>
+          </ul>
+          <ol class="tips-list">
+            <li><b>ใช้ 3–5 รูป</b> ต่างมุมและต่างแสง (หน้าตรง หันเฉียงเล็กน้อย ในร่ม กลางแจ้ง) จะเจอรูปมากกว่าใช้รูปเดียว</li>
+            <li><b>ให้หน้าใหญ่ในภาพ</b> หน้าควรกินพื้นที่อย่างน้อยหนึ่งในสามของภาพ ไม่ใช่ภาพไกลทั้งตัว</li>
+            <li><b>แสงอยู่ที่หน้า</b> หันหน้าเข้าหาแสง ไม่ยืนหลังแสง ไม่มีเงาพาดหน้า</li>
+            <li><b>คนเดียวในภาพ</b> ถ้าเป็นรูปหมู่ ระบบอาจเลือกหน้าผิดคน</li>
+            <li><b>เห็นหน้าครบ</b> ไม่ใส่แมสก์ แว่นดำ หรือหมวกที่บังตา ถ้าปกติใส่แว่นให้ใส่ด้วยทั้งหมด</li>
+            <li><b>ไม่ใช้ฟิลเตอร์</b> รูปแต่งหน้า ฟิลเตอร์ความงาม หรือสติกเกอร์ทำให้ใบหน้าเพี้ยนจากรูปกิจกรรมจริง</li>
+            <li><b>ใช้รูปล่าสุด</b> ที่หน้าตาใกล้กับตอนนี้ ทรงผมหรือรูปหน้าที่เปลี่ยนมาก ๆ อาจค้นไม่เจอ</li>
+            <li><b>ไฟล์ภาพคมชัด</b> ไม่เบลอ ไม่ใช่รูปที่ถูกบีบจนแตก ถ่ายใหม่ด้วยกล้องหน้าแล้วเลือกใช้ก็ได้</li>
+          </ol>
+          <p class="tips-note">ถ้าไม่เจอ ลองเพิ่มรูปต่างมุม แล้วกด "ใช่รูปเรา" ที่รูปที่เจอ ระบบจะใช้รูปนั้นช่วยหาต่อ</p>
+        </details>
+        <p id="status" role="status" aria-live="polite">กำลังโหลดตัวอ่านใบหน้า…</p>
+        <progress id="search-progress" class="search-progress" aria-label="ความคืบหน้าการค้น" hidden></progress>
+        <button type="button" class="button primary" id="reload-models" hidden>ลองโหลดใหม่</button>
+        <section id="results" hidden>
+          <div class="results-head">
+            <h2 id="sure-title"></h2>
+          </div>
+          <div class="match-note" id="match-note">
+            <b>ผลการค้นหาอาจคลาดเคลื่อนได้</b>
+            <span>กรุณาตรวจสอบอีกครั้ง หากไม่ใช่รูปของคุณ กดที่รูปแล้วกด <span class="keep">"ไม่ใช่รูปเรา"</span></span>
+            <small>รูปที่เจอมาจากกิจกรรมของโรงเรียน เป็นบุคคลในโรงเรียนและผู้มาร่วมกิจกรรม</small>
+          </div>
+          <div class="zip-bar">
+            <button type="button" class="button primary" id="more-go" hidden></button>
+            <button type="button" class="button primary" id="phone-go" hidden></button>
+            <button type="button" class="button primary" id="zip-go" hidden></button>
+            <span class="note" id="zip-note" role="status"></span>
+          </div>
+          <div class="results-tools">
+            <button type="button" class="button small" id="memories-open">✦ สรุปความทรงจำ</button>
+            <button type="button" class="button small" id="share-go" hidden>ชวนเพื่อน</button>
+            <button type="button" class="button small" id="rings">วงหน้า: เปิด</button>
+            <button type="button" class="button small" id="notme-undo" hidden></button>
+            <button type="button" class="button small" id="rate-open">✎ ติชม / เสนอแนะ</button>
+          </div>
+          <p class="how-cards" id="how-cards">กดรูปเพื่อดูโพสต์ ดาวน์โหลด หรือแจ้งลบ · ติ๊กมุมรูปที่เป็นคุณ แล้วกด "ค้นเพิ่ม" เพื่อหารูปอื่นของคุณ</p>
+          <div class="advice" id="advice" hidden>
+            <b>ลองแบบนี้ดู</b>
+            <ul>
+              <li>เลือกพร้อมกัน 3–5 รูป ต่างมุม ต่างแสง</li>
+              <li>ใช้รูปหน้าตรง สว่าง ไม่มีแมสก์ แว่นดำ หรือมือบัง</li>
+              <li>ใช้รูปถ่ายช่วงใกล้กับวันกิจกรรม หน้าจะใกล้เคียงกว่า</li>
+              <li>รูปกิจกรรมของคุณอาจยังไม่อยู่ในคลัง<span id="advice-upto"></span></li>
+            </ul>
+          </div>
+          <p class="loose-hint" id="loose-hint" hidden>เจอน้อยไปไหม <button type="button" class="button small" id="loose-try">ลองหาแบบกว้าง</button></p>
+          <div class="result-filter" id="result-filter" hidden>
+            <label>ที่มา <select id="rf-group"></select></label>
+            <label>ช่วงเวลา <select id="rf-month"></select></label>
+            <span class="note" id="rf-count" role="status"></span>
+          </div>
+          <div id="sure" class="library"></div>
+          <details id="maybe-box">
+            <summary id="maybe-title"></summary>
+            <div id="maybe" class="library"></div>
+          </details>
+        </section>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- แอดมิน -->
+    <section data-page="support" aria-labelledby="support-title" hidden>
+      <div class="give">
+        <span class="cheer-heart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.200-8-11.200A4.600 4.600 0 0 1 12 7a4.600 4.600 0 0 1 8 2.800C20 15.800 12 21 12 21z"/></svg></span>
+        <p class="give-kicker">สนับสนุน FindMyPic</p>
+        <h1 id="support-title">ช่วยให้รูปของเรา<wbr>ยังอยู่</h1>
+        <p>คลังมีกว่า 9,000 รูป และพื้นที่เก็บแบบฟรีใกล้เต็มแล้ว<br>เงินสนับสนุนใช้เป็นค่าระบบเก็บรูป</p>
+      </div>
+      <h2 class="give-any">เท่าไรก็ได้ตามสะดวก</h2>
+      <div class="donate">
+        <figure class="wallet">
+          <p class="way"><svg class="pay-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7V5a1 1 0 0 0-1.3-1L4.5 7.2"/><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M21 11h-4a2.5 2.5 0 0 0 0 5h4"/></svg>TrueMoney Wallet</p>
+          <img src="support-truemoney.png" alt="คิวอาร์โค้ดรับเงินผ่าน TrueMoney ชื่อ ปุณณศิลป์ นามวัฒน์" loading="lazy">
+          <figcaption><b>ปุณณศิลป์ นามวัฒน์</b><span>เบอร์: 09*-***-4168</span><span>สแกนด้วยแอป TrueMoney</span><a class="button primary" href="support-truemoney.png" download="findmypic-srw-support-truemoney.png">ดาวน์โหลด QR</a></figcaption>
+        </figure>
+        <figure class="bank">
+          <p class="way"><svg class="pay-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5z"/><path d="M6 12v5M10 12v5M14 12v5M18 12v5M3 20h18"/></svg>พร้อมเพย์</p>
+          <img src="support-promptpay.png" alt="คิวอาร์โค้ดพร้อมเพย์ ชื่อ ปุณณศิลป์ นามวัฒน์" loading="lazy">
+          <figcaption><b>ปุณณศิลป์ นามวัฒน์</b><span>บัญชีธนาคาร: xxx-x-x8558-x</span><span>สแกนด้วยแอปธนาคาร</span><a class="button primary" href="support-promptpay.png" download="findmypic-srw-support-promptpay.png">ดาวน์โหลด QR</a></figcaption>
+        </figure>
+      </div>
+      <ol class="give-steps">
+        <li><b>สแกน QR</b>ใช้มือถือเครื่องเดียว ให้กดดาวน์โหลดก่อน แล้วเลือกสแกนจากรูปในเครื่อง</li>
+        <li><b>ตรวจชื่อผู้รับ</b>ต้องเป็น ปุณณศิลป์ นามวัฒน์ ก่อนกดโอน</li>
+        <li><b>ใส่จำนวนแล้วโอน</b>ขอบคุณที่ช่วยเก็บความทรงจำของพวกเราไว้ 💛</li>
+      </ol>
+      <div class="thanks">
+        <button type="button" class="button primary big" id="thanks-go">♥ ฉันสนับสนุนแล้ว</button>
+        <div id="thanks-card" role="status" hidden>
+          <p class="thanks-heart" aria-hidden="true">💛</p>
+          <h2>ขอบคุณมากครับ</h2>
+          <p>น้ำใจของคุณช่วยให้รูปกิจกรรมของพวกเรายังอยู่ต่อไป</p>
+          <p class="thanks-from">— ปุณณศิลป์ นามวัฒน์ ผู้สร้าง FindMyPic</p>
+        </div>
+      </div>
+      <p class="note">ใช้งานฟรี ไม่ต้องจ่ายก็ค้นรูปได้ · ผู้รับคือผู้จัดทำเว็บ (Punnasin Namwat) ไม่ใช่โรงเรียน</p>
+    </section>
+
+    <section data-page="admin" aria-labelledby="admin-title" hidden>
+      <h1 id="admin-title">แอดมิน</h1>
+      <div data-login-slot="admin">
+      <form id="login" class="card login">
+        <img class="login-logo" src="logo-cut.png" alt="" width="72" height="72">
+        <h2 id="login-title">เข้าสู่ระบบสำหรับแอดมิน</h2>
+        <p class="note" id="login-why">สำหรับครูและแอดมินที่ดูแลรูปกิจกรรม</p>
+        <button type="button" class="button google big" id="google">
+          <svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+          เข้าสู่ระบบด้วย Google
+        </button>
+        <p class="safe-login"><svg aria-hidden="true"><use href="#i-shield"/></svg><span>กรอกรหัสผ่านที่หน้า Google เท่านั้น เว็บนี้ไม่เห็นรหัสผ่านของคุณ · ที่ได้รับคืออีเมล ชื่อ และรูปโปรไฟล์ · <a href="privacy.html">นโยบาย</a></span></p>
+        <p id="login-status" class="login-status" role="status" aria-live="polite"></p>
+      </form>
+      </div>
+
+      <div id="signed" hidden>
+        <div class="account">
+          <span class="avatar" id="avatar" aria-hidden="true"></span>
+          <div class="account-name"><b id="who"></b><small id="role"></small></div>
+          <button type="button" class="button small" id="logout">ออกจากระบบ</button>
+        </div>
+        <div class="card not-staff" id="not-staff" hidden>
+          <h2>บัญชีนี้ยังไม่ได้เป็นแอดมิน</h2>
+          <p>ขอให้แอดมินที่มีอยู่เพิ่มอีเมล <b id="ns-email"></b> ในแท็บ "ผู้ใช้" แล้วกดตรวจอีกครั้ง หรือออกจากระบบแล้วเข้าด้วยบัญชีอื่น</p>
+          <button type="button" class="button primary" id="recheck">ตรวจอีกครั้ง</button>
+        </div>
+
+        <div data-staff hidden>
+          <div class="tabs" id="tabs">
+            <button type="button" data-tab="overview" aria-pressed="true">ภาพรวม</button>
+            <button type="button" data-tab="add" aria-pressed="false">เพิ่มรูป</button>
+            <button type="button" data-tab="photos" aria-pressed="false">คลังรูป</button>
+            <button type="button" data-tab="requests" aria-pressed="false">คำขอลบ <span class="badge" id="req-badge" hidden></span></button>
+            <button type="button" data-tab="users" aria-pressed="false">ผู้ใช้</button>
+          </div>
+          <div class="card load-error" id="load-error" role="alert" hidden>
+            <p id="load-error-text"></p>
+            <button type="button" class="button primary small" id="load-retry">ลองใหม่</button>
+          </div>
+
+          <div data-panel="overview">
+            <dl class="kpis" id="kpis"></dl>
+            <div class="cards">
+              <div class="card">
+                <h2>รูปมาจากไหน</h2>
+                <ul class="bars" id="kinds"></ul>
+              </div>
+              <div class="card">
+                <h2>อัลบั้มและโพสต์ที่มีรูปมากสุด</h2>
+                <ol class="top-list" id="top-groups"></ol>
+              </div>
+            </div>
+            <div class="card">
+              <h2>ผลตอบรับ "ไม่ใช่รูปเรา"</h2>
+              <p class="note" id="feedback-note"></p>
+              <p class="note" id="feedback-by"></p>
+              <p class="note" id="feedback-key">แต่ละแถว: จำนวนที่ตอบ ไม่ใช่ / ใช่ · นับหนึ่งคำตอบต่อบัญชีต่อรูป ตอบวันละไม่เกิน 100 รูป</p>
+              <ul class="bars" id="feedback-bars"></ul>
+              <h3 id="feedback-top-title" hidden>รูปที่ถูกกดมากสุด</h3>
+              <ol class="top-list" id="feedback-top"></ol>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <h2>การค้นหา</h2>
+                <select id="search-days" aria-label="ช่วงเวลา">
+                  <option value="7">7 วันล่าสุด</option>
+                  <option value="14">14 วันล่าสุด</option>
+                  <option value="30">30 วันล่าสุด</option>
+                </select>
+              </div>
+              <p class="note" id="search-note"></p>
+              <ul class="bars" id="days"></ul>
+            </div>
+            <p><button type="button" class="button" id="reload">โหลดข้อมูลใหม่</button> <span class="note" id="loaded-at"></span> <a class="button" href="poster.html" target="_blank" rel="noopener">พิมพ์โปสเตอร์ QR</a></p>
+          </div>
+
+          <div data-panel="add" hidden>
+            <p class="safe"><span id="reader-note" role="status">กำลังโหลดตัวอ่านใบหน้า… ปุ่มดึงรูปและเลือกรูปจะกดได้เมื่อโหลดเสร็จ</span>
+              <button type="button" class="button small" id="reload-reader" hidden>ลองโหลดใหม่</button></p>
+            <div class="card space" id="space" data-level="wait">
+              <div class="card-head">
+                <h2>พื้นที่ Supabase</h2>
+                <span class="pill" id="space-pill" role="status">กำลังตรวจ…</span>
+              </div>
+              <label for="space-files">ไฟล์รูป <b id="space-files-text">–</b></label>
+              <progress id="space-files" max="1" value="0"></progress>
+              <label for="space-db">ฐานข้อมูล <b id="space-db-text">–</b></label>
+              <progress id="space-db" max="1" value="0"></progress>
+              <p class="note" id="space-note" role="status" aria-live="polite"></p>
+              <p class="note">ระบบหยุดรับรูปใหม่เองเมื่อใช้ถึง 90% · ตัวเลขเต็มตามแพ็กฟรี</p>
+              <button type="button" class="button small" id="space-check">ตรวจอีกครั้ง</button>
+            </div>
+            <div class="cards">
+              <form id="sync" class="card fb" data-state="idle">
+                <div class="fb-head">
+                  <span class="fb-logo" aria-hidden="true">f</span>
+                  <h2>ดึงรูปจากเพจ Facebook</h2>
+                  <span class="pill" id="fb-pill" role="status">ยังไม่เชื่อมต่อ</span>
+                </div>
+                <label for="token">Page access token ของเพจโรงเรียน</label>
+                <div class="row">
+                  <input type="password" id="token" autocomplete="off" spellcheck="false" placeholder="วางโทเคนที่นี่">
+                  <button type="button" class="button small" id="token-eye" aria-pressed="false">แสดง</button>
+                  <button class="button primary" id="check-button">ตรวจการเชื่อมต่อ</button>
+                </div>
+                <p class="note">โทเคนส่งไปที่ Facebook เท่านั้น จำไว้ในแท็บนี้จนกว่าจะปิดแท็บหรือออกจากระบบ ห้ามส่งให้ใคร</p>
+                <label class="token-keep"><input type="checkbox" id="token-keep"> <span>จำโทเคนไว้ในเครื่องนี้ <small>อยู่จนกว่าจะออกจากระบบ ใช้กับคอมส่วนตัวเท่านั้น</small></span></label>
+                <p class="note">ดึงรูปเมื่อโรงเรียนแจ้งนักเรียนและผู้ปกครองตาม<a href="privacy.html">นโยบายความเป็นส่วนตัว</a>แล้ว</p>
+                <p id="fb-message" role="alert"></p>
+                <div class="fb-page" id="fb-page" hidden>
+                  <img id="fb-picture" alt="">
+                  <div><b id="fb-name"></b><small id="fb-category"></small></div>
+                  <p class="fb-about" id="fb-about"></p>
+                  <dl>
+                    <div><dt>ผู้ติดตาม</dt><dd id="fb-followers"></dd></div>
+                    <div><dt>อัลบั้ม</dt><dd id="fb-albums"></dd></div>
+                    <div><dt>โทเคนหมดอายุ</dt><dd id="fb-expiry"></dd></div>
+                    <div><dt>อ่านข้อมูลเพจได้ถึง</dt><dd id="fb-data-expiry"></dd></div>
+                    <div><dt>แอปที่ออกโทเคน</dt><dd id="fb-app"></dd></div>
+                    <div><dt>ตรวจล่าสุด</dt><dd id="fb-checked"></dd></div>
+                  </dl>
+                  <div class="fb-total">
+                    <dl class="fb-count">
+                      <div><dt>รูปทั้งหมดในเพจ</dt><dd id="fb-total">–</dd></div>
+                      <div><dt>อยู่ในคลังแล้ว</dt><dd id="fb-have">–</dd></div>
+                      <div><dt>ยังไม่ได้ดึง</dt><dd id="fb-left">–</dd></div>
+                    </dl>
+                    <button type="button" class="button small" id="fb-total-go">นับรูปทั้งหมดในเพจ</button>
+                    <p id="fb-total-note" role="status" aria-live="polite"></p>
+                  </div>
+                  <ul class="fb-scopes" id="fb-scopes" aria-label="สิทธิ์ของโทเคน"></ul>
+                  <a class="button small fb-open" id="fb-link" target="_blank" rel="noopener">เปิดเพจใน Facebook</a>
+                  <label class="fb-source">ดึงรูปจาก
+                    <select id="fb-source">
+                      <option value="all">ทุกรูปในเพจ ทั้งโพสต์และอัลบั้ม (ไม่ซ้ำ)</option>
+                      <option value="uploaded">เฉพาะรูปในอัลบั้ม</option>
+                      <option value="posts">เฉพาะรูปในโพสต์ (รวมโพสต์ที่แชร์มา)</option>
+                      <optgroup label="อัลบั้มเดียว" id="fb-album-list"></optgroup>
+                    </select>
+                  </label>
+                </div>
+                <label class="token-keep"><input type="checkbox" id="sync-fresh"> <span>ไล่ใหม่ตั้งแต่ต้น <small>ปกติระบบจำไว้ว่าดึงถึงไหน ติ๊กเมื่ออยากเก็บรูปที่เคยไม่สำเร็จ</small></span></label>
+                <div class="row">
+                  <button type="button" class="button primary" id="sync-button" disabled>ดึงรูปจากเพจนี้</button>
+                  <button type="button" class="button" id="sync-stop" hidden>หยุด</button>
+                </div>
+                <dl class="fb-count" id="fb-count" hidden>
+                  <div><dt>เจอในเพจ</dt><dd id="fb-seen">0</dd></div>
+                  <div><dt>เพิ่มใหม่</dt><dd id="fb-added">0</dd></div>
+                  <div><dt>มีอยู่แล้ว</dt><dd id="fb-skipped">0</dd></div>
+                  <div><dt>ไม่สำเร็จ</dt><dd id="fb-failed">0</dd></div>
+                </dl>
+                <p id="sync-status" role="status" aria-live="polite"></p>
+                <p class="fb-help"><a class="button small" href="fb-token-easy.html" target="_blank" rel="noopener">ขอโทเคนยังไง (จับมือทำทีละข้อ)</a></p>
+              </form>
+              <div class="card" id="drive">
+                <div class="card-head">
+                  <h2><svg class="gd" viewBox="0 0 87.3 78" aria-hidden="true"><g id="gd"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0-1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.5l5.85 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></g></svg>ดึงรูปจาก Google Drive</h2>
+                  <span class="pill" id="drive-pill" role="status">ยังไม่เชื่อมต่อ</span>
+                </div>
+                <p class="note">ดึงรูปทั้งโฟลเดอร์รวมโฟลเดอร์ย่อย ใช้ชื่อโฟลเดอร์เป็นชื่อกิจกรรม อ่านอย่างเดียว ไม่แก้ไฟล์ใน Drive</p>
+                <details class="drive-how"><summary>วิธีใช้ 4 ขั้นตอน</summary>
+                <ol class="drive-steps">
+                  <li><b>เชื่อมบัญชี</b> กดปุ่มด้านล่าง เลือกบัญชี Google เดิม แล้วกดอนุญาตให้อ่านไฟล์ใน Drive</li>
+                  <li><b>คัดลอกลิงก์โฟลเดอร์</b> ใน Drive คลิกขวาที่โฟลเดอร์ เลือก แชร์ แล้ว คัดลอกลิงก์ (ต้องเป็นโฟลเดอร์ที่บัญชีนี้เปิดดูได้)</li>
+                  <li><b>วางลิงก์</b> ในช่องด้านล่าง ต้องมีคำว่า /folders/ อยู่ในลิงก์</li>
+                  <li><b>กดดึงรูป</b> แล้วรอจนขึ้นว่า ดึงครบแล้ว อย่าปิดหน้านี้ กดหยุดได้ รูปที่เคยดึงแล้วจะข้ามเอง</li>
+                </ol></details>
+                <div class="row">
+                  <button type="button" class="button" id="drive-connect"><svg class="gd" viewBox="0 0 87.3 78" aria-hidden="true"><use href="#gd"/></svg>เชื่อม Google Drive</button>
+                </div>
+                <label for="drive-folder">ลิงก์โฟลเดอร์ใน Drive</label>
+                <input type="text" id="drive-folder" autocomplete="off" spellcheck="false" placeholder="https://drive.google.com/drive/folders/…">
+                <p class="note">ไฟล์ที่ดึงได้: JPG, PNG, WebP (HEIC ข้าม) · การเชื่อมอยู่ได้ราว 1 ชั่วโมง ไม่ถูกเก็บในฐานข้อมูล · ดึงรูปเมื่อโรงเรียนแจ้งนักเรียนและผู้ปกครองตาม<a href="privacy.html">นโยบายความเป็นส่วนตัว</a>แล้ว</p>
+                <div class="row">
+                  <button type="button" class="button primary" id="drive-go" disabled>ดึงรูปจากโฟลเดอร์นี้</button>
+                  <button type="button" class="button" id="drive-stop" hidden>หยุด</button>
+                </div>
+                <dl class="fb-count" id="drive-count" hidden>
+                  <div><dt>เจอในโฟลเดอร์</dt><dd id="drive-seen">0</dd></div>
+                  <div><dt>เพิ่มใหม่</dt><dd id="drive-added">0</dd></div>
+                  <div><dt>มีอยู่แล้ว</dt><dd id="drive-skipped">0</dd></div>
+                  <div><dt>ไม่สำเร็จ</dt><dd id="drive-failed">0</dd></div>
+                </dl>
+                <p id="drive-status" role="status" aria-live="polite"></p>
+              </div>
+              <div class="card">
+                <h2>อัปโหลดรูปกิจกรรม</h2>
+                <p class="note">เลือกได้หลายรูป ระบบอ่านใบหน้าในเครื่องนี้แล้วเก็บรูปย่อขึ้นคลาวด์ ระหว่างทำอย่าปิดหน้านี้</p>
+                <label for="album-name">ชื่ออัลบั้ม (ไม่บังคับ)</label>
+                <input type="text" id="album-name" maxlength="120" autocomplete="off">
+                <label class="upload">
+                  <input type="file" id="files" accept="image/*" multiple disabled>
+                  <span>เลือกรูป</span>
+                </label>
+                <progress id="upload-progress" hidden></progress>
+                <p id="upload-status" role="status" aria-live="polite"></p>
+              </div>
+            </div>
+          </div>
+
+          <div data-panel="photos" hidden>
+            <div class="toolbar">
+              <input type="search" id="q" placeholder="ค้นชื่อรูปหรืออัลบั้ม" aria-label="ค้นชื่อรูปหรืออัลบั้ม">
+              <select id="view" aria-label="แสดงรูปแบบไหน">
+                <option value="shown">รูปที่ค้นได้ทั้งหมด</option>
+                <option value="noface">ไม่พบใบหน้า</option>
+                <option value="fb">จากเพจ Facebook</option>
+                <option value="drive">จาก Google Drive</option>
+                <option value="file">อัปโหลดเอง</option>
+                <option value="hidden">ที่ซ่อนไว้</option>
+              </select>
+              <select id="sort" aria-label="เรียงตาม">
+                <option value="new">ใหม่สุดก่อน</option>
+                <option value="old">เก่าสุดก่อน</option>
+                <option value="faces">ใบหน้ามากสุด</option>
+              </select>
+              <button type="button" class="button small" id="export">ดาวน์โหลดรายชื่อ (CSV)</button>
+            </div>
+            <p class="selection"><span id="count" role="status"></span>
+              <button type="button" class="button small danger" id="remove-selected" hidden></button></p>
+            <div id="library" class="library"></div>
+            <p><button type="button" class="button" id="more" hidden>แสดงเพิ่ม</button></p>
+          </div>
+
+          <div data-panel="requests" hidden>
+            <h2>รอดู <span class="count" id="req-count"></span></h2>
+            <div id="requests" class="list"></div>
+            <h2>ปิดแล้ว (20 รายการล่าสุด)</h2>
+            <div id="closed" class="list"></div>
+            <h2>แจ้งปัญหา / ติชม <span class="count" id="note-count"></span></h2>
+            <div id="notes" class="list"></div>
+          </div>
+
+          <div data-panel="users" hidden>
+            <form id="access-form" class="card">
+              <h2>ใครค้นรูปได้</h2>
+              <p class="note">ใส่โดเมนอีเมลโรงเรียน เช่น <code>@school.ac.th</code> หรืออีเมลรายคน · ถ้ายังไม่ใส่อะไร ทุกบัญชีที่เข้าสู่ระบบค้นได้ แอดมินค้นได้เสมอ</p>
+              <div class="row">
+                <input type="text" id="access-value" required autocomplete="off" spellcheck="false" placeholder="@school.ac.th หรือ name@gmail.com" aria-label="โดเมนหรืออีเมล">
+                <button class="button primary">เพิ่ม</button>
+              </div>
+              <p id="access-status" class="note" role="status" aria-live="polite"></p>
+              <ul class="chips" id="access-list"></ul>
+            </form>
+            <form id="add-admin" class="card">
+              <label for="admin-email">เพิ่มแอดมินด้วยอีเมล</label>
+              <div class="row">
+                <input type="email" id="admin-email" required autocomplete="off">
+                <button class="button primary">เพิ่มแอดมิน</button>
+              </div>
+              <p id="admin-status" class="note" role="status" aria-live="polite">คนที่เพิ่มจะจัดการหน้านี้ได้หลังเข้าสู่ระบบด้วยอีเมลนี้</p>
+            </form>
+            <div id="people" class="list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="memories" class="memories" aria-labelledby="memories-title">
+    <div class="memories-card" id="memories-card">
+      <div class="stars" aria-hidden="true"></div>
+      <p class="memories-kicker">FindMyPic · ความทรงจำของฉัน</p>
+      <h2 id="memories-title"><span id="mem-total">0</span><small>รูปที่มีฉัน</small></h2>
+      <dl class="memories-grid" id="mem-grid"></dl>
+      <div class="memories-timeline" id="mem-timeline" aria-label="จำนวนรูปรายเดือน"></div>
+      <p class="memories-foot" id="mem-foot"></p>
+    </div>
+    <div class="memories-actions">
+      <button type="button" class="button primary" id="memories-save">บันทึกเป็นรูป</button>
+      <button type="button" class="button" id="memories-close">ปิด</button>
+    </div>
+  </dialog>
+
+  <dialog id="viewer" class="photo-viewer" aria-label="ดูรูป">
+    <div class="viewer-bar">
+      <span id="viewer-count" class="viewer-count"></span>
+      <button type="button" class="button small" id="viewer-out" aria-label="ซูมออก" title="ซูมออก">−</button>
+      <button type="button" class="button small" id="viewer-in" aria-label="ซูมเข้า" title="ซูมเข้า">+</button>
+      <button type="button" class="button small" id="viewer-ring">วงหน้า: เปิด</button>
+      <button type="button" class="button small" id="viewer-download">ดาวน์โหลด</button>
+      <button type="button" class="button small" id="viewer-yes" aria-pressed="false">ใช่รูปเรา</button>
+      <button type="button" class="button small" id="viewer-notme">ไม่ใช่รูปเรา</button>
+      <button type="button" class="button small" id="viewer-remove">แจ้งลบรูปนี้</button>
+      <button type="button" class="button small" id="viewer-close">ปิด</button>
+    </div>
+    <div class="viewer-stage" id="viewer-stage">
+      <button type="button" class="viewer-nav" id="viewer-prev" aria-label="รูปก่อนหน้า">‹</button>
+      <figure class="viewer-photo" id="viewer-photo"><img id="viewer-img" alt=""><span class="ring" id="viewer-box" hidden></span></figure>
+      <button type="button" class="viewer-nav" id="viewer-next" aria-label="รูปถัดไป">›</button>
+    </div>
+    <div class="viewer-info" id="viewer-info"></div>
+  </dialog>
+
+  <dialog id="say" class="say" aria-labelledby="say-title">
+    <form id="say-form">
+      <h2 id="say-title">แจ้งปัญหา / ติชม</h2>
+      <label for="say-text">ติดตรงไหน หรืออยากให้ปรับอะไร</label>
+      <textarea id="say-text" rows="5" maxlength="500" required></textarea>
+      <p class="note">อย่าใส่รหัสผ่านหรือข้อมูลส่วนตัว · ส่งได้วันละ 5 ข้อความ</p>
+      <p class="note" id="say-status" role="status" aria-live="polite"></p>
+      <div class="row">
+        <button class="button primary" id="say-send">ส่ง</button>
+        <button type="button" class="button" id="say-close">ปิด</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer>
+    <div class="foot">
+      <section>
+        <p><b>FindMyPic · โรงเรียนสุรวิทยาคาร</b></p>
+        <p>จัดทำโดย <b>นายปุณณศิลป์ นามวัฒน์</b><br>Punnasin Namwat · นักเรียนโรงเรียนสุรวิทยาคาร</p>
+      </section>
+      <section>
+        <p><b>ติดต่อโรงเรียน</b></p>
+        <p>รอข้อมูลจากโรงเรียน</p>
+      </section>
+      <section>
+        <p><b>เมนู</b></p>
+        <p><a href="privacy.html">ความเป็นส่วนตัว</a></p>
+        <p><button type="button" class="button small" id="say-open">แจ้งปัญหา / ติชม</button></p>
+        <p><a class="button primary small" href="#/support">♥ สนับสนุนเว็บนี้</a></p>
+        <p><button type="button" class="button small" id="install" hidden>ติดตั้งเป็นแอปบนเครื่องนี้</button></p>
+        <p id="install-ios" hidden>ติดตั้งบน iPhone: กดปุ่มแชร์ใน Safari แล้วเลือก "เพิ่มไปยังหน้าจอโฮม"</p>
+      </section>
+      <p class="legal">เว็บนี้นักเรียนเป็นผู้จัดทำ อยู่ระหว่างรอโรงเรียนอนุมัติ ยังไม่ใช่เว็บทางการของโรงเรียน<br>© 2569 นายปุณณศิลป์ นามวัฒน์ สงวนลิขสิทธิ์การออกแบบและโค้ดของเว็บไซต์ · รูปกิจกรรมเป็นของโรงเรียนสุรวิทยาคารและผู้ถ่ายภาพ</p>
+    </div>
+  </footer>
+
+  <script src="boot.js?v=636607d1"></script>
+  <script type="module" src="fx.js"></script>
+  <script type="module" src="pwa.js"></script>
+  <script type="module" src="story.js?v=02d8ff2c"></script>
+  <script type="module" src="app.js?v=784c1ca7"></script>
+</body>
+</html>

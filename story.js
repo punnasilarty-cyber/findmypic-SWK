@@ -1,0 +1,373 @@
+// Home page "card story": one set of picture cards that flies as a tunnel, folds into a drum,
+// then opens into a tilted wall and stays there. Plain WebGL, no library.
+// The cards are drawings from tools/story_art.py until this school has its own photos.
+// To go back to the old hero, remove the <script src="story.js"> tag in index.html.
+
+export const PHOTOS = Array.from({ length: 48 }, (_, i) => `card-${i}`);
+
+export const FOCAL = 2.4;
+export const DISTANCE = 10;
+
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const smooth = (v) => { const t = clamp(v); return t * t * (3 - 2 * t); };
+const lerp = (a, b, t) => a + (b - a) * t;
+const mix = (a, b, t) => a.map((v, i) => lerp(v, b[i], t));
+const wrap = (v, size) => ((((v + size / 2) % size) + size) % size) - size / 2;
+
+// turn a vector around x, then y, then z
+function turn([x, y, z], rx, ry, rz) {
+  [y, z] = [y * Math.cos(rx) - z * Math.sin(rx), y * Math.sin(rx) + z * Math.cos(rx)];
+  [x, z] = [x * Math.cos(ry) + z * Math.sin(ry), -x * Math.sin(ry) + z * Math.cos(ry)];
+  [x, y] = [x * Math.cos(rz) - y * Math.sin(rz), x * Math.sin(rz) + y * Math.cos(rz)];
+  return [x, y, z];
+}
+
+const W = 1.1;
+const H = 1.47;
+const card = (c, rx, ry, rz, size, alpha, bend) =>
+  ({ c, X: turn([W * size, 0, 0], rx, ry, rz), Y: turn([0, H * size, 0], rx, ry, rz), alpha, bend });
+
+// each formation says where card i is at a time (seconds)
+// rings of ten that open outward from the middle and come toward the camera, one after another
+function tunnel(i, n, time, aspect) {
+  const group = Math.floor(i / 10);
+  const groups = Math.ceil(n / 10);
+  const a = ((i % 10) / 10) * Math.PI * 2 + group * 0.314 + time * 0.09;
+  const u = (((group / groups + (i % 2) * (0.5 / groups) + time * 0.045) % 1) + 1) % 1; // 0 born, 1 gone
+  const r = 1.1 + u * u * 4.6;
+  const wide = clamp(aspect, 0.55, 1.6);
+  return card([Math.cos(a) * r * wide, Math.sin(a) * r, -5 + u * 8.5],
+    Math.sin(i * 1.7 + time * 0.5) * 0.28, Math.cos(i * 2.3 + time * 0.4) * 0.35, a * 0.5 + Math.sin(i * 3.1) * 0.2,
+    0.8, smooth(u * 5) * smooth((1 - u) * 6), 0.04);
+}
+
+function drum(i, n, time) {
+  const a = (i / n) * Math.PI * 2 + time * 0.35;
+  const R = 1.65;
+  const tilt = 0.24;
+  // pages stand along the radius, like a book opened all the way round
+  return {
+    c: turn([Math.sin(a) * R, 0, Math.cos(a) * R], tilt, 0, 0),
+    X: turn([Math.sin(a) * W * 1.15, 0, Math.cos(a) * W * 1.15], tilt, 0, 0),
+    Y: turn([0, H * 1.15, 0], tilt, 0, 0),
+    alpha: 1,
+    bend: 0.06,
+  };
+}
+
+function wall(i, n, time, aspect) {
+  const cols = aspect < 1 ? 5 : 8; // tight rows, like a printed sheet
+  const rows = Math.ceil(n / cols);
+  const col = i % cols;
+  const x = (col - (cols - 1) / 2) * 1.18;
+  const y = wrap((Math.floor(i / cols) - (rows - 1) / 2) * 1.55 + time * 0.3 * (col % 2 ? 1 : -1), rows * 1.55);
+  const size = 1.45;
+  const [rx, ry, rz] = [-0.55, 0.12, 0.32];
+  const c = turn([x * size, y * size, -x * x * 0.09], rx, ry, rz);
+  return card(c, rx, ry + x * 0.14, rz, size, smooth((rows * 0.775 - Math.abs(y)) * 2), 0.18);
+}
+
+const blend = (a, b, t) => (t <= 0 ? a : t >= 1 ? b : {
+  c: mix(a.c, b.c, t), X: mix(a.X, b.X, t), Y: mix(a.Y, b.Y, t), alpha: lerp(a.alpha, b.alpha, t), bend: lerp(a.bend, b.bend, t),
+});
+
+// how far card i has gone in a change that runs from `from` to `to`; later cards leave a little later
+const step = (p, from, to, i, n) => smooth((((p - from) / (to - from)) * 1.35) - (i / n) * 0.35);
+
+export function pose(i, n, p, time, aspect = 1.6) {
+  const folding = step(p, 0.16, 0.44, i, n);
+  const opening = step(p, 0.58, 0.88, i, n);
+  const first = folding < 1 ? blend(tunnel(i, n, time, aspect), drum(i, n, time), folding) : drum(i, n, time);
+  return opening > 0 ? blend(first, wall(i, n, time, aspect), opening) : first;
+}
+
+// the show runs by itself: [seconds it takes, progress it ends at]; holds repeat the number before
+const SCRIPT = [[6, 0], [3.5, 0.51], [3, 0.51], [3.5, 1]];
+export const LENGTH = SCRIPT.reduce((sum, [seconds]) => sum + seconds, 0);
+
+export function progress(time) {
+  let left = time;
+  let from = 0;
+  for (const [seconds, to] of SCRIPT) {
+    if (left < seconds) return lerp(from, to, left / seconds);
+    left -= seconds;
+    from = to;
+  }
+  return from;
+}
+
+// --- drawing ---
+
+// a running average of the time between frames, in ms; above SLOW the device is not keeping up
+export const pace = (average, dt) => average + (dt - average) * 0.05;
+export const SLOW = 24;
+
+// one picture per card, so none repeats: 48 on a wide screen, 35 on a narrow one
+const CELLS = 8; // the sheet holds 8 by 8 pictures of 256 px
+const SHEET = 'story-sheet.jpg?v=1';
+
+const VERTEX = `
+attribute vec2 q;
+uniform vec3 uC, uX, uY, uN;
+uniform mediump vec2 uBlur; // the same precision as in the fragment shader
+uniform float uBend, uAspect;
+varying vec2 vUv;
+void main() {
+  vec2 g = q * (1.02 + 1.6 * abs(uBlur)); // room for the soft edge and the smear outside the card
+  vUv = g + 0.5;
+  vec3 p = uC + uX * g.x + uY * g.y + uN * uBend * (g.x * g.x - 0.08);
+  gl_Position = vec4(p.x * ${FOCAL.toFixed(1)} / uAspect, p.y * ${FOCAL.toFixed(1)}, 0.0, ${DISTANCE.toFixed(1)} - p.z);
+}`;
+
+const FRAGMENT = `
+precision mediump float;
+uniform sampler2D uTex;
+uniform vec2 uCell, uBlur;
+uniform float uAlpha, uLight;
+varying vec2 vUv;
+// 1 inside the rounded card, 0 outside
+float inside(vec2 uv) {
+  vec2 d = abs((uv - 0.5) * vec2(0.75, 1.0)) - vec2(0.375, 0.5) + 0.045;
+  return 1.0 - smoothstep(-0.006, 0.006, length(max(d, 0.0)) + min(max(d.x, d.y), 0.0) - 0.045);
+}
+vec3 picture(vec2 uv) {
+  vec2 c = clamp(uv, 0.004, 0.996);
+  return texture2D(uTex, (uCell + vec2(c.x, 1.0 - c.y)) / ${CELLS}.0).rgb;
+}
+void main() {
+  // a card that hardly moves needs one sample, not 4: far less work for a phone
+  if (dot(uBlur, uBlur) < 0.00002) {
+    float still = inside(vUv);
+    gl_FragColor = vec4(picture(vUv) * uLight, 1.0) * still * uAlpha;
+    return;
+  }
+  vec3 colour = vec3(0.0);
+  float cover = 0.0;
+  // red, green and blue are smeared from slightly different places: coloured edges when moving
+  for (int i = 0; i < 4; i++) {
+    float s = float(i) / 3.0 - 0.5;
+    vec2 r = vUv + uBlur * (s + 0.22), g = vUv + uBlur * s, b = vUv + uBlur * (s - 0.22);
+    float m = inside(g); // one test for all three colours: the coloured fringe stays, the cost drops by a third
+    colour += vec3(picture(r).r, picture(g).g, picture(b).b) * m;
+    cover += m;
+  }
+  gl_FragColor = vec4(colour * uLight, cover) / 4.0 * uAlpha;
+}`;
+
+// how far the pictures have come, for the loading screen (app.js shows it); read by anyone who starts late
+const report = (percent) => {
+  window.__story = { percent };
+  dispatchEvent(new CustomEvent('findmypic-srw-story', { detail: { percent } }));
+};
+
+function start(story) {
+  report(10);
+  const canvas = story.querySelector('canvas');
+  const gl = canvas.getContext('webgl', { alpha: true, antialias: false, powerPreference: 'high-performance' });
+  if (!gl) return report(100); // the old hero stays
+  const program = gl.createProgram();
+  for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]]) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    gl.attachShader(program, shader);
+  }
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return report(100), console.warn('story:', gl.getProgramInfoLog(program));
+  gl.useProgram(program);
+
+  // a card is a strip of 10 slices, so it can bend
+  const points = [];
+  for (let i = 0; i < 10; i++) {
+    const a = i / 10 - 0.5;
+    const b = (i + 1) / 10 - 0.5;
+    points.push(a, -0.5, b, -0.5, a, 0.5, a, 0.5, b, -0.5, b, 0.5);
+  }
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(points), gl.STATIC_DRAW);
+  const q = gl.getAttribLocation(program, 'q');
+  gl.enableVertexAttribArray(q);
+  gl.vertexAttribPointer(q, 2, gl.FLOAT, false, 0, 0);
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  const at = Object.fromEntries(['uC', 'uX', 'uY', 'uN', 'uBlur', 'uBend', 'uAspect', 'uCell', 'uAlpha', 'uLight']
+    .map((name) => [name, gl.getUniformLocation(program, name)]));
+
+  const texture = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, texture);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([28, 28, 32, 255]));
+  // the show starts only when the sheet is in the GPU, so nothing is fetched, decoded or uploaded while the cards fly
+  let loaded = false;
+  const finish = () => {
+    if (loaded) return;
+    loaded = true;
+    report(100);
+  };
+  setTimeout(finish, 9000); // a slow connection must not hold the page: the cards fly dark, then light up
+  (async () => {
+    // one file, read piece by piece so the loading screen shows how much has really arrived
+    const res = await fetch(SHEET);
+    const total = Number(res.headers.get('content-length')) || 900000;
+    const reader = res.body.getReader();
+    const parts = [];
+    let got = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      parts.push(value);
+      got += value.length;
+      if (!loaded) report(10 + Math.min(80, Math.round((80 * got) / total)));
+    }
+    const picture = await createImageBitmap(new Blob(parts, { type: 'image/jpeg' }));
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, picture);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    // sharper cards when they lean away (the wall), at almost no cost
+    const aniso = gl.getExtension('EXT_texture_filter_anisotropic');
+    if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(4, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+  })().catch((error) => console.warn('story sheet:', error.message)).finally(finish);
+
+  const old = document.querySelector('.show');
+  story.hidden = false;
+  old.hidden = true;
+  canvas.addEventListener('webglcontextlost', () => { story.hidden = true; old.hidden = false; });
+
+  const header = document.querySelector('.top');
+  new ResizeObserver(() => story.style.setProperty('--top-h', `${header.offsetHeight}px`)).observe(header);
+  const word = story.querySelector('.story-word');
+  const words = ['กิจกรรม', 'กีฬาสี', 'วิชาการ', 'ค่าย', 'วันเด็ก'];
+  let spoken = 0;
+  let frame = 0;
+  let visible = false;
+  let before = [];
+  let last = 0;
+  let born = 0;
+  let nextWord = 0;
+  const shown = {};
+  let sum = 0;
+  let count = 0;
+  let scale = 1;
+  let lite = false;
+  const project = ([x, y, z]) => { const w = Math.max(0.5, DISTANCE - z); return [(x * FOCAL) / w, (y * FOCAL) / w]; };
+  const add = (a, b, k) => a.map((v, i) => v + b[i] * k);
+
+  const draw = (now) => {
+    frame = 0;
+    if (!visible) return;
+    if (!loaded) { // wait for the pictures: the loading screen is still up
+      frame = requestAnimationFrame(draw);
+      return;
+    }
+    // at most ~60 frames a second (every other refresh on 120 Hz, every second on 90 Hz): an even pace looks
+    // smoother than a fast one that misses now and then
+    if (now - last < 14) {
+      frame = requestAnimationFrame(draw);
+      return;
+    }
+    born ||= now;
+    const time = (now - born) / 1000;
+    const dt = Math.min(50, now - last || 16);
+    last = now;
+    const p = progress(time);
+    // a style write restyles the page: only when the value moved (both are constant for most of the show)
+    const intro = (1 - smooth((p - 0.1) / 0.14)).toFixed(2);
+    const outro = smooth((p - 0.84) / 0.12).toFixed(2);
+    if (intro !== shown.intro) story.style.setProperty('--intro', (shown.intro = intro));
+    if (outro !== shown.outro) story.style.setProperty('--outro', (shown.outro = outro));
+    story.classList.toggle('ended', p > 0.9);
+    story.classList.toggle('started', p < 0.17);
+
+    if (time > nextWord) {
+      nextWord = time + 2.2;
+      word.textContent = words[spoken++ % words.length];
+      word.animate([{ transform: 'translateY(0.6em)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 450, easing: 'cubic-bezier(0.2,0.8,0.2,1)' });
+    }
+
+    // The canvas shrinks step by step while frames take too long (never grows back: resizing is itself a hitch),
+    // and only at the very bottom does the motion smear go too. The smear hides the lost sharpness.
+    if (time > 1) {
+      sum += dt;
+      if (++count === 20) {
+        if (sum / count > 21) {
+          if (scale > 0.5) scale = Math.max(0.5, scale * 0.82);
+          else lite = true;
+        }
+        sum = count = 0;
+      }
+    }
+    const ratio = Math.min(2, devicePixelRatio || 1) * scale; // sharp on phones; shrinks if the phone cannot keep up
+    const width = Math.round(canvas.clientWidth * ratio);
+    const height = Math.round(canvas.clientHeight * ratio);
+    if (canvas.width !== width || canvas.height !== height) Object.assign(canvas, { width, height });
+    gl.viewport(0, 0, width, height);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    const aspect = width / Math.max(1, height);
+    gl.uniform1f(at.uAspect, aspect);
+
+    const n = aspect < 1 ? 35 : 48;
+    const burst = 1 - (1 - clamp(time / 1.8)) ** 3; // at first the cards fly out of the middle
+    const cards = Array.from({ length: n }, (_, i) => ({ i, ...pose(i, n, p, time, aspect) }));
+    // far ones first, so near ones cover them
+    cards.sort((a, b) => a.c[2] - b.c[2]);
+    const flying = 1 - smooth((p - 0.16) / 0.2);
+    // on a narrow screen the drum and wall are pulled back to fit
+    const fit = lerp(clamp(aspect * 1.15, 0.62, 1), 1, flying);
+
+    for (const k of cards) {
+      const c = k.c.map((v) => v * burst * fit);
+      const X = k.X.map((v) => v * fit);
+      const Y = k.Y.map((v) => v * fit);
+      const here = project(c);
+      const was = before[k.i] ?? here;
+      before[k.i] = here;
+      // smear along the way the card moved, plus outward while flying
+      let vx = ((here[0] - was[0]) * 16) / dt * 3 + here[0] * 0.028 * flying;
+      let vy = ((here[1] - was[1]) * 16) / dt * 3 + here[1] * 0.028 * flying;
+      if (Math.hypot(here[0] - was[0], here[1] - was[1]) > 0.5) vx = vy = 0; // it jumped to the far end
+      const ex = add(project(add(c, X, 0.5)), project(add(c, X, -0.5)), -1);
+      const ey = add(project(add(c, Y, 0.5)), project(add(c, Y, -0.5)), -1);
+      const det = ex[0] * ey[1] - ex[1] * ey[0];
+      let bx = 0;
+      let by = 0;
+      // A card seen edge-on (small det) would get a wild smear; a smear under 3% of the card cannot be seen. Both are
+      // drawn with one sample instead of four: in the turning drum that is nearly every card, and it was the GPU
+      // overload that froze the whole page on phones.
+      if (Math.abs(det) > 0.01) {
+        bx = (vx * ey[1] - vy * ey[0]) / det;
+        by = (vy * ex[0] - vx * ex[1]) / det;
+        const length = Math.hypot(bx, by);
+        if (length < 0.03) bx = by = 0;
+        else if (length > 0.22) { bx *= 0.22 / length; by *= 0.22 / length; }
+      }
+      const normal = [X[1] * Y[2] - X[2] * Y[1], X[2] * Y[0] - X[0] * Y[2], X[0] * Y[1] - X[1] * Y[0]];
+      const size = Math.hypot(...normal) || 1;
+      const reach = Math.hypot(...X);
+      gl.uniform3fv(at.uC, c);
+      gl.uniform3fv(at.uX, X);
+      gl.uniform3fv(at.uY, Y);
+      gl.uniform3fv(at.uN, normal.map((v) => (v / size) * reach));
+      gl.uniform2f(at.uBlur, lite ? 0 : bx, lite ? 0 : by);
+      gl.uniform1f(at.uBend, k.bend);
+      gl.uniform2f(at.uCell, k.i % CELLS, Math.floor(k.i / CELLS));
+      gl.uniform1f(at.uAlpha, k.alpha);
+      gl.uniform1f(at.uLight, clamp(0.82 + c[2] * 0.07, 0.4, 1.05));
+      gl.drawArrays(gl.TRIANGLES, 0, 60);
+    }
+    frame = requestAnimationFrame(draw);
+  };
+
+  // rest while out of sight (another page, or scrolled past)
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    if (visible && !frame) {
+      before = [];
+      frame = requestAnimationFrame(draw);
+    }
+  }).observe(story);
+}
+
+if (typeof document !== 'undefined') {
+  const story = document.getElementById('story');
+  if (story) start(story);
+}
