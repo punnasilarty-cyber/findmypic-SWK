@@ -104,7 +104,7 @@ export const SLOW = 24;
 
 // one picture per card, so none repeats: 48 on a wide screen, 35 on a narrow one
 const CELLS = 8; // the sheet holds 8 by 8 pictures of 256 px
-const SHEET = 'story-sheet.jpg?v=2';
+const SHEET = 'story-sheet.jpg?v=3';
 
 const VERTEX = `
 attribute vec2 q;

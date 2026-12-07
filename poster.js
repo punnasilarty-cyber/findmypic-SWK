@@ -9,7 +9,7 @@ const g = canvas.getContext('2d');
 g.scale(canvas.width / W, canvas.height / H);
 
 const GOLD = '#f7c600';
-const INK = '#04170e';
+const INK = '#052a05';
 
 const picture = async (src) => {
   // anonymous: a photo from storage must not taint the canvas, or it could not be saved
@@ -78,8 +78,8 @@ const brackets = (x, y, w, h, arm, line) => {
 g.fillStyle = INK;
 g.fillRect(0, 0, W, H);
 glow(500, 790, 620, 'rgba(247, 198, 0, 0.30)');
-glow(80, 180, 520, 'rgba(22, 150, 84, 0.45)');
-glow(950, 1180, 520, 'rgba(12, 120, 96, 0.38)');
+glow(80, 180, 520, 'rgba(24, 168, 48, 0.55)');
+glow(950, 1180, 520, 'rgba(72, 216, 24, 0.30)');
 
 // light rays out of the code
 g.save();
@@ -144,7 +144,7 @@ g.fill();
 g.shadowColor = 'transparent';
 g.drawImage(logo, 438, 54, 124, 124);
 
-say('โรงเรียนสุรวิทยาคาร', 500, 230, 28, '#e3ebe5', 400);
+say('โรงเรียนสุรวิทยาคาร', 500, 230, 28, '#e0eddf', 400);
 say('ในรูปกิจกรรม', 500, 330, 80);
 const gold = g.createLinearGradient(0, 350, 0, 460);
 gold.addColorStop(0, '#fff1a8');
@@ -154,7 +154,7 @@ g.shadowColor = 'rgba(247, 198, 0, 0.65)';
 g.shadowBlur = 60;
 say('มีคุณอยู่ไหม?', 500, 450, 118, gold);
 g.shadowColor = 'transparent';
-say('เลือกรูปหน้าของคุณ ให้ระบบช่วยหาในรูปกิจกรรม', 500, 520, 31, '#e3ebe5', 400);
+say('เลือกรูปหน้าของคุณ ให้ระบบช่วยหาในรูปกิจกรรม', 500, 520, 31, '#e0eddf', 400);
 
 // --- the code ---
 g.shadowColor = 'rgba(247, 198, 0, 0.75)';
@@ -189,17 +189,17 @@ for (const x of [left - 46, left + 84 + wide + 46]) {
   g.lineTo(x - 24, 1088);
   g.fill();
 }
-say('หรือพิมพ์ในเบราว์เซอร์ punnasilarty-cyber.github.io/findmypic-SWK', 500, 1188, 22, '#c7dccd', 400);
+say('หรือพิมพ์ในเบราว์เซอร์ punnasilarty-cyber.github.io/findmypic-SWK', 500, 1188, 22, '#bfe1bd', 400);
 
 // --- what happens next: plain words, no boxes ---
 [['สแกน QR', 'ด้วยกล้องมือถือ'], ['เข้าสู่ระบบ', 'ด้วย Google'], ['เลือกรูปหน้า', 'แล้วดูรูปของคุณ']].forEach(([a, b], i) => {
   const x = 80 + i * 300;
   say(String(i + 1), x + 20, 1280, 64, GOLD);
   say(a, x + 56, 1250, 25, '#fff', 700, 'left');
-  say(b, x + 56, 1284, 21, '#c7dccd', 400, 'left');
+  say(b, x + 56, 1284, 21, '#bfe1bd', 400, 'left');
 });
 
-say('รูปหน้าที่ใช้ค้นไม่ถูกอัปโหลด · สแกนจาก LINE ให้กด "เปิดในเบราว์เซอร์"', 500, 1350, 21, '#e3ebe5', 400);
+say('รูปหน้าที่ใช้ค้นไม่ถูกอัปโหลด · สแกนจาก LINE ให้กด "เปิดในเบราว์เซอร์"', 500, 1350, 21, '#e0eddf', 400);
 say('FindMyPic SWK · นักเรียนจัดทำ อยู่ระหว่างรอโรงเรียนอนุมัติ', 500, 1384, 18, GOLD, 400);
 
 const save = document.getElementById('save');
