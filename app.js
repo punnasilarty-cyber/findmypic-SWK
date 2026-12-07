@@ -31,7 +31,7 @@ if (SCHOOL_LOGO) {
 }
 
 // --- pages: #/ #/search #/help #/admin ---
-const PAGES = ['', 'search', 'help', 'support', 'admin'];
+const PAGES = ['', 'search', 'help', 'admin'];
 // a function declaration, so route() can use it from anywhere in the file
 function showTab(name) {
   for (const t of $('tabs').children) t.setAttribute('aria-pressed', t.dataset.tab === name);
@@ -171,14 +171,6 @@ async function askRemoval(photoId, button) {
   const { error } = await sb.rpc('request_removal', { p: photoId, why: why.trim() || null });
   button.textContent = error ? 'ส่งไม่สำเร็จ' : 'ส่งคำขอแล้ว';
 }
-
-// the site cannot see transfers; this is only the visitor saying so, and nothing is recorded
-$('thanks-go').onclick = () => {
-  $('thanks-go').hidden = true;
-  $('thanks-card').hidden = false;
-  $('thanks-card').scrollIntoView({ block: 'center' });
-  burst();
-};
 
 // a note to the admins; the server takes it only from signed-in people
 $('say-open').onclick = async () => {
