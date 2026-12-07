@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>โปสเตอร์ QR — FindMyPic</title>
+  <link rel="icon" href="logo-cut.png">
+  <style>
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { margin: 0; background: #16161a; color: #fff; font: 16px/1.5 'Leelawadee UI', Tahoma, sans-serif; text-align: center; }
+    .how { margin: 8px 12px 12px; color: #c9c9ce; }
+    #save { margin-top: 16px; padding: 12px 24px; border: 0; border-radius: 12px; background: #f7c600; color: #16161a; font-family: inherit; font-size: 18px; font-weight: 700; cursor: pointer; }
+    canvas { display: block; width: min(210mm, 100%); height: auto; margin: 0 auto 12px; }
+    @media print { .how, #save { display: none; } canvas { width: 210mm; height: 297mm; margin: 0; } }
+  </style>
+</head>
+<body>
+  <button type="button" id="save" disabled>ดาวน์โหลดโปสเตอร์ (PNG)</button>
+  <p class="how">หรือกด Ctrl + P เพื่อพิมพ์ เลือกกระดาษ A4 ขอบ "ไม่มี"</p>
+  <canvas id="poster" role="img" aria-label="โปสเตอร์ FindMyPic โรงเรียนสุรวิทยาคาร: ในรูปกิจกรรมมีคุณอยู่ไหม ใช้กล้องมือถือสแกนคิวอาร์โค้ดหรือเข้า punnasilarty-cyber.github.io/findmypic-SWK เข้าสู่ระบบด้วย Google เลือกรูปหน้าของคุณ แล้วดาวน์โหลดรูป"></canvas>
+  <script type="module" src="poster.js"></script>
+</body>
+</html>
