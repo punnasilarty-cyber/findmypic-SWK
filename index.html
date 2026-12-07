@@ -20,7 +20,7 @@
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="manifest" href="manifest.webmanifest">
   <script src="theme.js"></script>
-  <link rel="stylesheet" href="style.css?v=97856c6a">
+  <link rel="stylesheet" href="style.css?v=5f3b9f3c">
 </head>
 <body>
   <div id="boot">
@@ -45,6 +45,7 @@
     <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
     <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M10 6.2A10 10 0 0 1 12 6c5 0 9 6 9 6a17 17 0 0 1-2.7 3.2M7 7.5C4.5 9.2 3 12 3 12s4 6 9 6a9 9 0 0 0 4-1"/></symbol>
     <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 11h16M9 4v4M15 4v4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
     <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.8.7 3 2.5 3.5 5.2"/></symbol>
   </svg>
 
@@ -370,6 +371,7 @@
             <button type="button" data-tab="photos" aria-pressed="false"><svg aria-hidden="true"><use href="#i-photo"/></svg>คลังรูป</button>
             <button type="button" data-tab="requests" aria-pressed="false"><svg aria-hidden="true"><use href="#i-trash"/></svg>คำขอลบ <span class="badge" id="req-badge" hidden></span></button>
             <button type="button" data-tab="users" aria-pressed="false"><svg aria-hidden="true"><use href="#i-users"/></svg>ผู้ใช้</button>
+            <button type="button" data-tab="log" aria-pressed="false"><svg aria-hidden="true"><use href="#i-clock"/></svg>ประวัติ</button>
           </div>
           <div class="card load-error" id="load-error" role="alert" hidden>
             <p id="load-error-text"></p>
@@ -591,6 +593,13 @@
             <div id="notes" class="list"></div>
           </div>
 
+          <div data-panel="log" hidden>
+            <h2>ประวัติการจัดการ <span class="count" id="log-count"></span></h2>
+            <p class="note">ฐานข้อมูลบันทึกให้เอง แก้หรือลบจากหน้านี้ไม่ได้ · ทำอย่างเดียวกันติด ๆ กันจะรวมเป็นบรรทัดเดียว</p>
+            <p><button type="button" class="button small" id="log-reload">โหลดใหม่</button></p>
+            <div id="log" class="list"></div>
+          </div>
+
           <div data-panel="users" hidden>
             <form id="access-form" class="card">
               <h2>ใครค้นรูปได้</h2>
@@ -693,6 +702,6 @@
   <script type="module" src="fx.js"></script>
   <script type="module" src="pwa.js"></script>
   <script type="module" src="story.js?v=02d8ff2c"></script>
-  <script type="module" src="app.js?v=7e29ca55"></script>
+  <script type="module" src="app.js?v=10c9aa1d"></script>
 </body>
 </html>

@@ -820,7 +820,7 @@ async function refreshAdmin(session) {
     forgetToken();
     fbState('idle');
     library = [];
-    for (const id of ['library', 'requests', 'closed', 'people', 'kpis', 'days', 'kinds', 'top-groups', 'access-list', 'feedback-bars', 'notes']) $(id).replaceChildren();
+    for (const id of ['library', 'requests', 'closed', 'people', 'kpis', 'days', 'kinds', 'top-groups', 'access-list', 'feedback-bars', 'notes', 'log']) $(id).replaceChildren();
     return;
   }
   restoreToken();
@@ -896,7 +896,7 @@ $('space-check').onclick = () => checkSpace();
 let libraryOk = false;
 // each part loads on its own: one that fails is named, the rest still show
 async function loadAdmin() {
-  const parts = [['รายการรูป', loadLibrary], ['โฟลเดอร์ Drive', loadDriveFolders], ['คำขอลบ', loadRequests], ['ผู้ใช้', loadPeople], ['การเข้าถึง', loadAccess], ['พื้นที่', checkSpace], ['ข้อความจากผู้ใช้', loadNotes]];
+  const parts = [['รายการรูป', loadLibrary], ['โฟลเดอร์ Drive', loadDriveFolders], ['คำขอลบ', loadRequests], ['ผู้ใช้', loadPeople], ['การเข้าถึง', loadAccess], ['พื้นที่', checkSpace], ['ข้อความจากผู้ใช้', loadNotes], ['ประวัติ', loadLog]];
   const done = await Promise.allSettled(parts.map(([, load]) => load()));
   libraryOk = done[0].status === 'fulfilled';
   const failed = parts.filter((_, i) => done[i].status === 'rejected').map(([name]) => name);
@@ -920,6 +920,7 @@ $('reload').onclick = () => loadAdmin().catch((error) => ($('loaded-at').textCon
 
 for (const tab of $('tabs').children) tab.onclick = () => {
   showTab(tab.dataset.tab);
+  if (tab.dataset.tab === 'log') loadLog().catch((error) => ($('log-count').textContent = error.message));
   // the tabs stay on screen while scrolling, so a new tab has to start from its top
   const top = $('tabs').parentElement.getBoundingClientRect().top;
   if (top < 71) scrollBy(0, top - 83);
@@ -928,6 +929,28 @@ $('jumps').onclick = (e) => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   $(e.target.dataset.jump)?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
 };
+
+// --- admin: history ---
+// [what was done, unit when one line stands for several]
+const DID = {
+  photo_add: ['เพิ่มรูป', 'รูป'], photo_delete: ['ลบรูป', 'รูป'], photo_hide: ['ซ่อนรูป', 'รูป'], photo_show: ['เอารูปกลับมา', 'รูป'],
+  admin_add: ['เพิ่มแอดมิน'], admin_delete: ['ปลดแอดมิน'], access_add: ['เพิ่มสิทธิ์ค้นรูป'], access_delete: ['เอาสิทธิ์ค้นรูปออก'],
+  folder_add: ['บันทึกโฟลเดอร์ Drive'], folder_rename: ['เปลี่ยนชื่อโฟลเดอร์ Drive'], folder_delete: ['เอาโฟลเดอร์ Drive ออก'],
+  request_done: ['ปิดคำขอลบ', 'รายการ'], note_done: ['อ่านข้อความติชมแล้ว', 'ข้อความ'],
+};
+async function loadLog() {
+  const rows = must(await sb.from('admin_log').select('at, who, action, detail, n').order('at', { ascending: false }).limit(200));
+  $('log-count').textContent = rows.length ? `${rows.length} รายการล่าสุด` : '';
+  $('log').replaceChildren(...(rows.length ? rows.map((r) => {
+    const [did, unit] = DID[r.action] ?? [r.action];
+    const when = new Date(r.at).toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' });
+    return el('div', { className: 'item' }, el('div', { className: 'grow' },
+      el('b', { textContent: unit && (r.n > 1 || unit === 'รูป') ? `${did} ${r.n.toLocaleString('th-TH')} ${unit}` : did }),
+      el('div', { textContent: r.detail ?? '' }),
+      el('div', { className: 'meta', textContent: `${when} · ${r.who}` })));
+  }) : [el('p', { className: 'note', textContent: 'ยังไม่มีประวัติ จะเริ่มบันทึกตั้งแต่การกระทำครั้งต่อไป' })]));
+}
+$('log-reload').onclick = () => loadLog().catch((error) => ($('log-count').textContent = error.message));
 
 // --- admin: overview ---
 let waitingRequests = 0;

@@ -1296,13 +1296,13 @@ main #signed .kpis dt { font-size: 15px; font-weight: 500; color: var(--muted); 
 main #signed .kpis dd { font-size: 34px; line-height: 1.35; }
 main #signed .kpis div.alert { border-color: #d99a00; background: #ffd23f; color: #0b3a1c; }
 main #signed .kpis div.alert dt { color: #0b3a1c; font-weight: 700; }
-main #signed :is([data-panel='requests'], [data-panel='users']) > h2 { margin: 22px 0 10px; padding-left: 12px; border-left: 5px solid #ffd23f; font-size: 19px; }
+main #signed :is([data-panel='requests'], [data-panel='users'], [data-panel='log']) > h2 { margin: 22px 0 10px; padding-left: 12px; border-left: 5px solid #ffd23f; font-size: 19px; }
 .jumps { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0; font-weight: 700; }
 main #signed .jumps button { border-radius: 99px; }
 main #signed :is(#sync, #drive, #upload-card, #space) { scroll-margin-top: 150px; }
 @media (max-width: 640px) {
   main #signed { padding: 10px; border-radius: 18px; }
-  main #signed .tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; padding: 4px; }
+  main #signed .tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; padding: 4px; }
   main #signed .tabs button { min-width: 0; min-height: 46px; padding: 0; font-size: 13.5px; }
 }
 main #signed .tabs button { display: flex; align-items: center; justify-content: center; gap: 7px; }
