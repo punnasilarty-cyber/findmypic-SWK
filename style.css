@@ -63,18 +63,26 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .top :focus-visible, footer :focus-visible { outline-color: var(--yellow); }
 
 main { flex: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: 40px 24px 72px; }
-footer { background: var(--black); color: #c9c9ce; font-size: 14px; border-top: 4px solid var(--yellow); }
+footer { background: #19191c; color: #c9c9ce; font-size: 14px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
 footer div { max-width: 1072px; margin: 0 auto; padding: 28px 24px; }
 footer p { margin: 0 0 4px; }
 footer b { color: #fff; }
 footer a { color: #fff; }
 footer .draft { color: var(--yellow); }
 /* privacy.html has a plain footer; only the home page footer is in columns */
-footer .foot { display: grid; grid-template-columns: 1fr 1fr auto; gap: 24px 48px; align-items: start; }
-footer .foot p { margin: 0 0 12px; }
-footer .foot section > p:first-child { margin-bottom: 8px; }
-footer .foot .legal { grid-column: 1 / -1; margin: 0; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.14); font-size: 12px; }
-@media (max-width: 760px) { footer .foot { grid-template-columns: 1fr; } }
+footer .foot { display: grid; grid-template-columns: minmax(240px, 1fr) repeat(3, auto); gap: 32px 64px; align-items: start; padding-block: 48px 24px; }
+footer .foot p { margin: 0; line-height: 2; }
+footer .foot .foot-name { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 16px; font-weight: 700; color: #fff; }
+footer .foot-col { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+footer .foot-col h3 { margin: 0 0 8px; font-size: 13px; font-weight: 400; color: #8f8e98; }
+footer .foot-col a, footer .foot-col button { padding: 4px 0; font: inherit; color: #c9c9ce; text-decoration: none; background: none; border: 0; cursor: pointer; text-align: left; }
+footer .foot-col a:hover, footer .foot-col button:hover { color: var(--yellow); }
+footer .foot-col button[hidden] { display: none; }
+footer .foot .legal { grid-column: 1 / -1; margin-top: 8px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 12px; color: #8f8e98; }
+@media (max-width: 900px) {
+  footer .foot { grid-template-columns: repeat(2, 1fr); gap: 28px 24px; padding-block: 32px 20px; }
+  footer .foot-brand { grid-column: 1 / -1; }
+}
 .skw { margin-left: 6px; padding: 1px 7px; border-radius: 99px; background: #f7c600; color: #16161a; font-size: 10px; font-style: normal; letter-spacing: 0.06em; vertical-align: 2px; }
 .users { margin: 16px 0 0; text-align: center; font-weight: 600; }
 .substats { margin: 14px 0 0; text-align: center; font-size: 13px; opacity: .65; }

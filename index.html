@@ -20,7 +20,7 @@
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="manifest" href="manifest.webmanifest">
   <script src="theme.js"></script>
-  <link rel="stylesheet" href="style.css?v=76a9c3b8">
+  <link rel="stylesheet" href="style.css?v=026d434c">
 </head>
 <body>
   <div id="boot">
@@ -636,24 +636,30 @@
 
   <footer>
     <div class="foot">
-      <section>
-        <p><b>FindMyPic SWK</b></p>
-        <p>เว็บหารูปกิจกรรม<br>โรงเรียนสุรวิทยาคาร</p>
-        <p>จัดทำโดย นายปุณณศิลป์ นามวัฒน์<br>นักเรียนโรงเรียนสุรวิทยาคาร</p>
+      <section class="foot-brand">
+        <p class="foot-name"><img src="logo-cut.png" alt="" width="28" height="28">FindMyPic SWK</p>
+        <p>© 2569 FindMyPic SWK · โรงเรียนสุรวิทยาคาร<br>พัฒนาโดย <b>นายปุณณศิลป์ นามวัฒน์</b><br>สงวนลิขสิทธิ์การออกแบบและโค้ด</p>
       </section>
-      <section>
-        <p><b>ติดต่อโรงเรียน</b></p>
-        <p>372 ถ.หลักเมือง ต.ในเมือง<br>อ.เมือง จ.สุรินทร์ 32000</p>
-        <p>โทร. <a href="tel:044069610">044-069610</a> ต่อ 1106<br><a href="https://sura.ac.th" target="_blank" rel="noopener">sura.ac.th</a></p>
-      </section>
-      <section>
-        <p><b>เมนู</b></p>
-        <p><a href="privacy.html">ความเป็นส่วนตัว</a></p>
-        <p><button type="button" class="button small" id="say-open">แจ้งปัญหา / ติชม</button></p>
-        <p><button type="button" class="button small" id="install" hidden>ติดตั้งเป็นแอปบนเครื่องนี้</button></p>
+      <nav class="foot-col" aria-labelledby="foot-pages">
+        <h3 id="foot-pages">หน้าเว็บ</h3>
+        <a href="#/">หน้าหลัก</a>
+        <a href="#/search">ค้นหาใบหน้า</a>
+        <a href="#/help">วิธีใช้</a>
+      </nav>
+      <nav class="foot-col" aria-labelledby="foot-help">
+        <h3 id="foot-help">ช่วยเหลือ</h3>
+        <a href="privacy.html">ความเป็นส่วนตัว</a>
+        <button type="button" id="say-open">แจ้งปัญหา / ติชม</button>
+        <button type="button" id="install" hidden>ติดตั้งเป็นแอป</button>
         <p id="install-ios" hidden>ติดตั้งบน iPhone: กดปุ่มแชร์ใน Safari แล้วเลือก "เพิ่มไปยังหน้าจอโฮม"</p>
+      </nav>
+      <section class="foot-col" aria-labelledby="foot-school">
+        <h3 id="foot-school">โรงเรียน</h3>
+        <a href="https://sura.ac.th" target="_blank" rel="noopener">sura.ac.th</a>
+        <a href="tel:044069610">044-069610 ต่อ 1106</a>
+        <p>372 ถ.หลักเมือง ต.ในเมือง<br>อ.เมือง จ.สุรินทร์ 32000</p>
       </section>
-      <p class="legal">เว็บนี้นักเรียนเป็นผู้จัดทำ อยู่ระหว่างรอโรงเรียนอนุมัติ ยังไม่ใช่เว็บทางการของโรงเรียน<br>© 2569 นายปุณณศิลป์ นามวัฒน์ สงวนลิขสิทธิ์การออกแบบและโค้ดของเว็บไซต์ · รูปกิจกรรมเป็นของโรงเรียนสุรวิทยาคารและผู้ถ่ายภาพ</p>
+      <p class="legal">เว็บนี้นักเรียนเป็นผู้จัดทำ อยู่ระหว่างรอโรงเรียนอนุมัติ ยังไม่ใช่เว็บทางการของโรงเรียน · รูปกิจกรรมเป็นของโรงเรียนสุรวิทยาคารและผู้ถ่ายภาพ</p>
     </div>
   </footer>
 
