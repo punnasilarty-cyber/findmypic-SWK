@@ -1195,7 +1195,7 @@ a, button, summary, label, select, input, .button, .upload span { touch-action: 
    The background of the school's homecoming poster (bg.svg), in both modes: white lettering on green, white or deep green cards */
 body, :root[data-theme='dark'] body, :root[data-theme='dark']:has([data-page='']:not([hidden]) .story:not([hidden])) body { background: #06641f; }
 main { --bg: #0a6b2e; --soft: rgba(255, 255, 255, 0.12); --card: rgba(255, 255, 255, 0.12); --line: rgba(255, 255, 255, 0.28); --field: #cfe6d3; --text: #fff; --text-2: #eaf8e8; --muted: #d3efd3; --black: #03481c; --yellow: #ffd23f; --yellow-hover: #ffde6b; --yellow-deep: #d99a00; --yellow-soft: rgba(255, 210, 63, 0.2); color: var(--text); }
-main::before { content: ''; position: fixed; inset: -4%; z-index: -1; pointer-events: none; background: url(bg.svg?v=253059f1) center / 100% 100% no-repeat; }
+main::before { content: ''; position: fixed; inset: -4%; z-index: -1; pointer-events: none; background: url(bg.svg?v=24c53fc5) center / 100% 100% no-repeat; }
 :root[data-theme='dark'] main::before { filter: brightness(0.72) saturate(1.05); }
 html.fx main::before { animation: wash 16s ease-in-out infinite alternate; }
 @keyframes wash { to { transform: scale(1.06); } }
