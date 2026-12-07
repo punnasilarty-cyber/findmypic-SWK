@@ -1231,18 +1231,21 @@ function knownIds() {
   return have;
 }
 // photos added before fingerprints were kept learn theirs from the stored thumbnail, before the next import
-async function fillPrints(say) {
+async function fillPrints(say, stop = () => false) {
   const missing = library.filter((p) => !p.fp);
-  for (const [i, p] of missing.entries()) {
-    say(`กำลังจำลายนิ้วมือรูปเดิม ${i + 1}/${missing.length}…`);
-    try {
-      const bitmap = await createImageBitmap(await (await fetch(thumbUrl(p.thumb_path))).blob());
-      p.fp = printOf(bitmap, bitmap.width, bitmap.height);
-      bitmap.close();
-      if (p.fp) await sb.from('photos').update({ fp: p.fp }).eq('id', p.id);
-    } catch (error) {
+  const get = async (p) => createImageBitmap(await (await fetch(thumbUrl(p.thumb_path))).blob());
+  let done = 0;
+  // 6 at a time: a big library has thousands to learn once
+  for await (const { item: p, value: bitmap, error } of ahead(missing, 6, get)) {
+    if (stop()) break;
+    say(`กำลังจำลายนิ้วมือรูปเดิม ${++done}/${missing.length}… (ทำครั้งเดียว หยุดแล้วทำต่อได้)`);
+    if (error) {
       console.error(p.id, error.message);
+      continue;
     }
+    p.fp = printOf(bitmap, bitmap.width, bitmap.height);
+    bitmap.close();
+    if (p.fp) await sb.from('photos').update({ fp: p.fp }).eq('id', p.id);
   }
 }
 async function findTwin(id, fp, faces) {
@@ -1473,7 +1476,7 @@ $('sync-button').onclick = async () => {
   Object.assign($('sync-stop'), { hidden: false, disabled: false });
   $('fb-count').hidden = false;
   saved.clear();
-  await fillPrints((text) => ($('sync-status').textContent = text));
+  await fillPrints((text) => ($('sync-status').textContent = text), () => stopSync);
   const known = new Map(library.map((p) => [p.id, p]));
   for (const id of knownIds()) if (!known.has(id)) known.set(id, { post_link: 'copy' });
   let copies = 0;
@@ -1698,7 +1701,7 @@ $('drive-go').onclick = async () => {
   if (!todo.length) return;
   driveStart();
   saved.clear();
-  await fillPrints(driveSay);
+  await fillPrints(driveSay, () => stopDrive);
   let copies = 0;
   const n = { seen: driveFound.photos.length, added: 0, skipped: driveFound.photos.length - todo.length, failed: 0 };
   const show = () => driveShow(n);
