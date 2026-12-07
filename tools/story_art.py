@@ -6,9 +6,9 @@ from PIL import Image, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W, H, CELL, CELLS = 384, 512, 256, 8  # a card is 3:4 on screen, stored squeezed into a square cell
-SKIES = [('#7ec8f2', '#dff3ff'), ('#f9a45c', '#ffe3b0'), ('#8e7cf0', '#e4ddff'), ('#35b8a8', '#d4f6ef'),
-         ('#f2718b', '#ffd9e0'), ('#3f6fd6', '#bcd3ff')]
-SHIRTS = ['#ffffff', '#f7c600', '#2f4b8f', '#2e8b57', '#d94b4b', '#7a4fc2', '#e8763a', '#c9b28a']
+SKIES = [('#0f6b43', '#bfe8cd'), ('#f7c600', '#fff2b8'), ('#2e8b57', '#e6f6c9'), ('#14533a', '#8fd0a8'),
+         ('#e0a100', '#ffe9a0'), ('#3f9d6a', '#fff6cc')]
+SHIRTS = ['#ffffff', '#f7c600', '#14633f', '#2e8b57', '#ffd94a', '#0f4d33', '#8cc63f', '#e0a100']
 HAIR, SKIN = '#2b2530', '#e8b48c'
 
 
@@ -52,7 +52,7 @@ def group(d):
 def stage(d):
     d.rectangle([0, 0, W, 300], fill='#f6ecd9')
     bunting(d, 24)
-    d.rounded_rectangle([50, 90, W - 50, 190], radius=14, fill=random.choice(['#2f4b8f', '#7a4fc2', '#2e8b57']))
+    d.rounded_rectangle([50, 90, W - 50, 190], radius=14, fill=random.choice(['#14633f', '#0f4d33', '#2e8b57']))
     for y, w in ((122, 190), (152, 130)):
         d.rounded_rectangle([W / 2 - w / 2, y, W / 2 + w / 2, y + 14], radius=7, fill='#ffe27a')
     d.rectangle([0, 270, W, 300], fill='#c0392b')
@@ -98,7 +98,7 @@ def party(d):
 
 
 random.seed(7)  # the same sheet every build
-sheet = Image.new('RGB', (CELL * CELLS, CELL * CELLS), (28, 28, 32))
+sheet = Image.new('RGB', (CELL * CELLS, CELL * CELLS), (6, 33, 22))
 scenes = [group, stage, field, classroom, party]
 for i in range(48):
     card = gradient(*SKIES[(i * 5 + i // 6) % len(SKIES)])
