@@ -1193,7 +1193,8 @@ a, button, summary, label, select, input, .button, .upload span { touch-action: 
 
 /* school colours, green and yellow, for the middle of the page only; the masthead, phone tab bar and footer keep their black.
    The background of the school's homecoming poster (bg.svg), in both modes: white lettering on green, white or deep green cards */
-body, :root[data-theme='dark'] body, :root[data-theme='dark']:has([data-page='']:not([hidden]) .story:not([hidden])) body { background: #06641f; }
+/* Chrome on Android paints the phone's own button bar with this colour: black, so it joins the menu above it */
+body, :root[data-theme='dark'] body, :root[data-theme='dark']:has([data-page='']:not([hidden]) .story:not([hidden])) body { background: #0b0b0c; }
 main { --bg: #0a6b2e; --soft: rgba(255, 255, 255, 0.12); --card: rgba(255, 255, 255, 0.12); --line: rgba(255, 255, 255, 0.28); --field: #cfe6d3; --text: #fff; --text-2: #eaf8e8; --muted: #d3efd3; --black: #03481c; --yellow: #ffd23f; --yellow-hover: #ffde6b; --yellow-deep: #d99a00; --yellow-soft: rgba(255, 210, 63, 0.2); color: var(--text); }
 main::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url(bg.svg?v=5a2d53fa) center / 100% 100% no-repeat; }
 :root[data-theme='dark'] main::before { filter: brightness(0.72) saturate(1.05); }
