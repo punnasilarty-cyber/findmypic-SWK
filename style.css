@@ -1170,12 +1170,15 @@ a, button, summary, label, select, input, .button, .upload span { touch-action: 
 .drive-albums li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 2px; border-bottom: 1px solid var(--line); }
 .drive-albums b { white-space: nowrap; font-variant-numeric: tabular-nums; }
 
-.school { margin: 32px 0 0; text-align: center; }
-.school h2 { margin: 0 0 16px; }
-.school dl { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; text-align: left; }
-.school dl div { flex: 1 1 260px; padding: 18px 20px; border-radius: 16px; border: 1px solid var(--line); border-top: 3px solid var(--yellow); background: var(--soft); }
+.school { margin: 40px auto 0; max-width: 720px; text-align: center; }
+.school h2 { margin: 0 0 8px; font-size: 16px; font-weight: 400; color: var(--muted); }
+.school .school-motto { margin: 0; font-size: clamp(22px, 4vw, 30px); font-weight: 700; line-height: 1.4; color: var(--text); }
+.school .school-pali { margin: 6px 0 0; font-size: 14px; color: var(--text-2); }
+.school dl { display: flex; flex-wrap: wrap; gap: 16px 40px; justify-content: center; margin: 24px 0 0; padding: 20px 0; border-block: 1px solid var(--line); }
 .school dt { font-size: 13px; color: var(--muted); }
-.school dd { margin: 4px 0 0; font-weight: 700; color: var(--text); }
-.school small { display: block; margin-top: 4px; font-size: 14px; font-weight: 400; color: var(--text-2); }
-.school .school-from { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+.school dd { margin: 2px 0 0; font-weight: 700; color: var(--text); }
+.school details { margin: 12px 0 0; font-size: 14px; color: var(--text-2); }
+.school summary { cursor: pointer; padding: 8px; color: var(--muted); }
+.school details p { margin: 8px 0 0; }
+.school .school-from { font-size: 13px; color: var(--muted); }
 
